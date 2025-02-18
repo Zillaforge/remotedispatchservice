@@ -1,0 +1,17 @@
+version: "2"
+services:
+  pegasus-cloud-rclone:
+    image: rclone/rclone:1.67
+    container_name: rclone
+    volumes:
+      - ${PWD}/etc/rclone.conf:/root/.config/rclone/rclone.conf
+      - ${PWD}/etc/slurm.key:/rds/slurm/slurm.key
+      - ${PWD}/../cloudstorage/tmp/data:/mnt/exchange
+    entrypoint: ["rclone", "rcd", "--rc-addr", ":5572", "--rc-no-auth", "--rc-serve"]
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.209.0
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network

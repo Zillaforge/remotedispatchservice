@@ -1,0 +1,3495 @@
+openapi: 3.0.0
+info:
+  title: Remote Dispatch Service RESTful API
+  description: ASUS Enterprise Remote Dispatch Service 以 Portal 需求列出其需要的 Restful API Response 以 Json 格式呈現
+  version: 1.0.0
+  termsOfService: "http://0.0.0.0:8108"
+  contact:
+    email: "osci_admin@asus.com"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+servers:
+  - url: http://127.0.0.1:8108/rds/api/v1/
+    description: local develop environment
+tags:
+  - name: "User/Resource"
+    description: "Resource RESTful APIs"
+  - name: "User/Task"
+    description: "Task RESTful APIs"
+  - name: "User/Job"
+    description: "Job RESTful APIs"
+  - name: "User/Log"
+    description: "Log RESTful APIs"
+  - name: "User/Flavor"
+    description: "Flavor RESTful APIs"
+  - name: "User/Skeleton"
+    description: "Skeleton RESTful APIs"
+  - name: "Admin/System"
+    description: "System RESTful APIs"
+  - name: "Admin/Flavor"
+    description: "Flavor RESTful APIs"
+  - name: "Admin/Resource"
+    description: "REsource RESTful APIs"
+  - name: "Admin/Skeleton"
+    description: "Skeleton RESTful APIs"
+  - name: "Admin/Task"
+    description: "Task RESTful APIs"
+  - name: "Admin/Job"
+    description: "Job RESTful APIs"
+  - name: "Admin/Log"
+    description: "Log RESTful APIs"
+    
+paths:
+##
+#
+#   User RESTful APIs
+#
+##
+## skeleton
+  '/skeletons':
+    get:
+      summary: 列出所有的 Skeletons
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Skeleton"
+      parameters:
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.where'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listSkeletonsOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/listSkeletonsOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/skeleton/{skeleton-id}':
+    get:
+      summary: 取得指定的 skeleton
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Skeleton"
+      parameters:
+        - $ref: '#/components/parameters/path.skeletonId'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getSkeletonOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/getSkeletonOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+## flavor
+  '/flavors':
+    get:
+      summary: 列出所有的 Flavors
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Flavor"
+      parameters:
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.where'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listFlavorsOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/listFlavorsOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/flavor/{flavor-id}':
+    get:
+      summary: 取得指定的 flavor
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Flavor"
+      parameters:
+        - $ref: '#/components/parameters/path.flavorId'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFlavorOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/getFlavorOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+## resource
+  '/project/{project-id}/resource':
+    post:
+      summary: 建立 Resource
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Resource"
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/header.namespace'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/createResourceInput-user'
+            examples:
+              example-1:
+                $ref: '#/components/examples/createResourceInput-user-example-1'
+      responses:
+        '201':
+          description: "Created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/createResourceOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/createResourceOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/project/{project-id}/resources':
+    get:
+      summary: 列出所有的 Resources
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Resource"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.where'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listResourcesOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/listResourcesOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/project/{project-id}/resource/{resource-id}':
+    get:
+      summary: 取得指定的 resource
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Resource"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.resourceId'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getResourceOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/getResourceOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+    put:
+      summary: 更新指定的 resource
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Resource"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.resourceId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/updateResourceInput'
+            examples:
+              example-1:
+                $ref: '#/components/examples/updateResourceInput-example-1'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/updateResourceOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/updateResourceOutput-example-1'
+    delete:
+      summary: 刪除指定的 resource
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Resource"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.resourceId'
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/project/{project-id}/resource/{resource-id}/sync':  
+    post:
+      summary: 搬移指定的 resource
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Resource"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.resourceId'
+      responses:
+        '200':
+          $ref: '#/components/responses/200'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+## task
+  '/project/{project-id}/task':
+    post:
+      summary: 建立 Task
+      tags:
+      - "User/Task"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/createTaskInput-user'
+            examples:
+              example-singularity:
+                $ref: '#/components/examples/createTaskInput-user-example-singularity'
+              example-nextflow:
+                $ref: '#/components/examples/createTaskInput-user-example-nextflow'
+      responses:
+        '201':
+          description: "Created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/createTaskOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/createTaskOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/project/{project-id}/tasks':
+    get:
+      summary: 列出所有的 Tasks
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Task"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.where'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listTasksOutput'
+              examples:
+                status:ready:
+                  $ref: '#/components/examples/listTasksOutput-status-ready'
+                status:running:
+                  $ref: '#/components/examples/listTasksOutput-status-running'
+                status:completed:
+                  $ref: '#/components/examples/listTasksOutput-status-completed'
+                status:completed(calculated):
+                  $ref: '#/components/examples/listTasksOutput-status-completed-calculated'
+                status:cancelled:
+                  $ref: '#/components/examples/listTasksOutput-status-cancelled'
+                status:cancelled(calculated):
+                  $ref: '#/components/examples/listTasksOutput-status-cancelled-calculated'
+                status:failed:
+                  $ref: '#/components/examples/listTasksOutput-status-failed'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/project/{project-id}/task/{task-id}':
+    get:
+      summary: 取得指定的 task
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Task"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getTaskOutput'
+              examples:
+                status:ready:
+                  $ref: '#/components/examples/getTaskOutput-status-ready'
+                status:running:
+                  $ref: '#/components/examples/getTaskOutput-status-running'
+                status:completed:
+                  $ref: '#/components/examples/getTaskOutput-status-completed'
+                status:completed(calculated):
+                  $ref: '#/components/examples/getTaskOutput-status-completed-calculated'
+                status:cancelled:
+                  $ref: '#/components/examples/getTaskOutput-status-cancelled'
+                status:cancelled(calculated):
+                  $ref: '#/components/examples/getTaskOutput-status-cancelled-calculated'
+                status:failed:
+                  $ref: '#/components/examples/getTaskOutput-status-failed'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+    put:
+      summary: 更新指定的 task
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Task"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/updateTaskInput'
+            examples:
+              example-1:
+                $ref: '#/components/examples/updateTaskInput-example-1'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/updateTaskOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/updateTaskOutput-example-1'
+    delete:
+      summary: 刪除指定的 task
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Task"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/project/{project-id}/task/{task-id}/resources':
+    post:
+      summary: 掛載一至多個resource到指定的task
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Task"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/addResourcesToTaskInput'
+            examples:
+              example-1:
+                $ref: '#/components/examples/addResourcesToTaskInput-example-1'
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/project/{project-id}/task/{task-id}/resource/{resource-id}':
+    delete:
+      summary: 移除指定的resource從指定的task
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Task"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/path.resourceId'
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+## job  
+  '/project/{project-id}/task/{task-id}/job':
+    post:
+      summary: 建立 Job
+      tags:
+      - "User/Job"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/createJobInput'
+            examples:
+              example-1:
+                $ref: '#/components/examples/createJobInput-example-1'
+      responses:
+        '201':
+          description: "Created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/createJobOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/createJobOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/project/{project-id}/task/{task-id}/jobs':
+    get:
+      summary: 列出所有的 Jobs
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Job"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.where'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listJobsOutput'
+              examples:
+                status:running:
+                  $ref: '#/components/examples/listJobsOutput-status-running'
+                status:completed:
+                  $ref: '#/components/examples/listJobsOutput-status-completed'
+                status:completed-with-calculated:
+                  $ref: '#/components/examples/listJobsOutput-status-completed-calculated'
+                status:cancelled:
+                  $ref: '#/components/examples/listJobsOutput-status-cancelled'
+                status:cancelled-with-calculated:
+                  $ref: '#/components/examples/listJobsOutput-status-cancelled-calculated'
+                status:failed:
+                  $ref: '#/components/examples/listJobsOutput-status-failed'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/project/{project-id}/task/{task-id}/job/{job-id}':
+    get:
+      summary: 取得指定的 job
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Job"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/path.jobId'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getJobOutput'
+              examples:
+                status:running:
+                  $ref: '#/components/examples/getJobOutput-status-running'
+                status:completed:
+                  $ref: '#/components/examples/getJobOutput-status-completed'
+                status:completed-with-calculated:
+                  $ref: '#/components/examples/getJobOutput-status-completed-calculated'
+                status:cancelled:
+                  $ref: '#/components/examples/getJobOutput-status-cancelled'
+                status:cancelled-with-calculated:
+                  $ref: '#/components/examples/getJobOutput-status-cancelled-calculated'
+                status:failed:
+                  $ref: '#/components/examples/getJobOutput-status-failed'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+    delete:
+      summary: 刪除指定的job
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Job"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/path.jobId'
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/project/{project-id}/task/{task-id}/job/{job-id}/terminate':
+    post:
+      summary: 終止指定的 job
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Job"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/path.jobId'
+      responses:
+        '202':
+          $ref: '#/components/responses/202'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+## log  
+  '/project/{project-id}/task/{task-id}/job/{job-id}/logs':
+    get:
+      summary: 列出指定 Job 的所有 Logs
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Log"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/path.jobId'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listLogsOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/listLogsOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/project/{project-id}/task/{task-id}/job/{job-id}/log':
+    get:
+      summary: 取得指定的 log
+      security:
+        - bearerAuth: []
+      tags:
+      - "User/Log"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/path.jobId'
+        - $ref: '#/components/parameters/query.logName'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/getLogOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/getLogOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+
+##
+#
+#   Admin RESTful APIs
+#
+##
+## resource
+  '/admin/resource':
+    post:
+      summary: 建立 Resource
+      security:
+        - bearerAuth: []
+      tags:
+        - "Admin/Resource"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/createResourceInput-admin'
+            examples:
+              example-1:
+                $ref: '#/components/examples/createResourceInput-admin-example-1'
+      responses:
+        '201':
+          description: "Created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/createResourceOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/createResourceOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/resources':
+    get:
+      summary: 列出所有的 Resources
+      security:
+        - bearerAuth: []
+      tags:
+        - "Admin/Resource"
+      parameters:
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.where'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listResourcesOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/listResourcesOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/resource/{resource-id}':
+    get:
+      summary: 取得指定的 resource
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Resource"
+      parameters:
+        - $ref: '#/components/parameters/path.resourceId'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getResourceOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/getResourceOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+    put:
+      summary: 更新指定的 resource
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Resource"
+      parameters:
+        - $ref: '#/components/parameters/path.resourceId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/updateResourceInput'
+            examples:
+              example-1:
+                $ref: '#/components/examples/updateResourceInput-example-1'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/updateResourceOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/updateResourceOutput-example-1'
+    delete:
+      summary: 刪除指定的 resource
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Resource"
+      parameters:
+        - $ref: '#/components/parameters/path.resourceId'
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/resource/{resource-id}/sync':  
+    post:
+      summary: 搬移指定的 resource
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Resource"
+      parameters:
+        - $ref: '#/components/parameters/path.resourceId'
+      responses:
+        '200':
+          $ref: '#/components/responses/200'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+## task
+  '/admin/task':
+    post:
+      summary: 建立 Task
+      tags:
+      - "Admin/Task"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/createTaskInput-admin'
+            examples:
+              example-singulirity:
+                $ref: '#/components/examples/createTaskInput-admin-example-singularity'
+              example-nextflow:
+                $ref: '#/components/examples/createTaskInput-admin-example-nextflow'
+      responses:
+        '201':
+          description: "Created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/createTaskOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/createTaskOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/tasks':
+    get:
+      summary: 列出所有的 Tasks
+      security:
+        - bearerAuth: []
+      tags:
+        - "Admin/Task"
+      parameters:
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.where'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listTasksOutput'
+              examples:
+                status:ready:
+                  $ref: '#/components/examples/listTasksOutput-status-ready'
+                status:running:
+                  $ref: '#/components/examples/listTasksOutput-status-running'
+                status:completed:
+                  $ref: '#/components/examples/listTasksOutput-status-completed'
+                status:completed(calculated):
+                  $ref: '#/components/examples/listTasksOutput-status-completed-calculated'
+                status:cancelled:
+                  $ref: '#/components/examples/listTasksOutput-status-cancelled'
+                status:cancelled(calculated):
+                  $ref: '#/components/examples/listTasksOutput-status-cancelled-calculated'
+                status:failed:
+                  $ref: '#/components/examples/listTasksOutput-status-failed'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/task/{task-id}':
+    get:
+      summary: 取得指定的 task
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Task"
+      parameters:
+        - $ref: '#/components/parameters/path.taskId'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getTaskOutput'
+              examples:
+                status:ready:
+                  $ref: '#/components/examples/getTaskOutput-status-ready'
+                status:running:
+                  $ref: '#/components/examples/getTaskOutput-status-running'
+                status:completed:
+                  $ref: '#/components/examples/getTaskOutput-status-completed'
+                status:completed(calculated):
+                  $ref: '#/components/examples/getTaskOutput-status-completed-calculated'
+                status:cancelled:
+                  $ref: '#/components/examples/getTaskOutput-status-cancelled'
+                status:cancelled(calculated):
+                  $ref: '#/components/examples/getTaskOutput-status-cancelled-calculated'
+                status:failed:
+                  $ref: '#/components/examples/getTaskOutput-status-failed'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+    put:
+      summary: 更新指定的 task
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Task"
+      parameters:
+        - $ref: '#/components/parameters/path.taskId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/updateTaskInput'
+            examples:
+              example-1:
+                $ref: '#/components/examples/updateTaskInput-example-1'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/updateTaskOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/updateTaskOutput-example-1'
+    delete:
+      summary: 刪除指定的 task
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Task"
+      parameters:
+        - $ref: '#/components/parameters/path.taskId'
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/task/{task-id}/resources':
+    post:
+      summary: 掛載一至多個resource到指定的task
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Task"
+      parameters:
+        - $ref: '#/components/parameters/path.taskId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/addResourcesToTaskInput'
+            examples:
+              example-1:
+                $ref: '#/components/examples/addResourcesToTaskInput-example-1'
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/task/{task-id}/resource/{resource-id}':
+    delete:
+      summary: 移除指定的resource從指定的task
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Task"
+      parameters:
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/path.resourceId'
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+      
+## job  
+  '/admin/task/{task-id}/job':
+    post:
+      summary: 建立 Job
+      tags:
+      - "Admin/Job"
+      parameters:
+        - $ref: '#/components/parameters/path.taskId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/createJobInput'
+            examples:
+              example-1:
+                $ref: '#/components/examples/createJobInput-example-1'
+      responses:
+        '201':
+          description: "Created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/createJobOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/createJobOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/task/{task-id}/jobs':
+    get:
+      summary: 列出所有的 Jobs
+      security:
+        - bearerAuth: []
+      tags:
+        - "Admin/Job"
+      parameters:
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.where'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listJobsOutput'
+              examples:
+                status:running:
+                  $ref: '#/components/examples/listJobsOutput-status-running'
+                status:completed:
+                  $ref: '#/components/examples/listJobsOutput-status-completed'
+                status:completed-with-calculated:
+                  $ref: '#/components/examples/listJobsOutput-status-completed-calculated'
+                status:cancelled:
+                  $ref: '#/components/examples/listJobsOutput-status-cancelled'
+                status:cancelled-with-calculated:
+                  $ref: '#/components/examples/listJobsOutput-status-cancelled-calculated'
+                status:failed:
+                  $ref: '#/components/examples/listJobsOutput-status-failed'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/task/{task-id}/job/{job-id}':
+    get:
+      summary: 取得指定的 job
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Job"
+      parameters:
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/path.jobId'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getJobOutput'
+              examples:
+                status:running:
+                  $ref: '#/components/examples/getJobOutput-status-running'
+                status:completed:
+                  $ref: '#/components/examples/getJobOutput-status-completed'
+                status:completed-with-calculated:
+                  $ref: '#/components/examples/getJobOutput-status-completed-calculated'
+                status:cancelled:
+                  $ref: '#/components/examples/getJobOutput-status-cancelled'
+                status:cancelled-with-calculated:
+                  $ref: '#/components/examples/getJobOutput-status-cancelled-calculated'
+                status:failed:
+                  $ref: '#/components/examples/getJobOutput-status-failed'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+    delete:
+      summary: 刪除指定的job
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Job"
+      parameters:
+        - $ref: '#/components/parameters/header.namespace'
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/path.jobId'
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/task/{task-id}/job/{job-id}/terminate':
+    post:
+      summary: 刪除指定的 job
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Job"
+      parameters:
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/path.jobId'
+      responses:
+        '202':
+          $ref: '#/components/responses/202'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'  
+## log
+  '/admin/task/{task-id}/job/{job-id}/logs':
+    get:
+      summary: 列出指定 Job 的所有 Logs
+      security:
+        - bearerAuth: []
+      tags:
+        - "Admin/Log"
+      parameters:
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/path.jobId'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listLogsOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/listLogsOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/task/{task-id}/job/{job-id}/log':
+    get:
+      summary: 取得指定的 log
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Log"
+      parameters:
+        - $ref: '#/components/parameters/path.taskId'
+        - $ref: '#/components/parameters/path.jobId'
+        - $ref: '#/components/parameters/query.logName'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/getLogOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/getLogOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+## flavor
+  '/admin/flavor':
+    post:
+      summary: 建立 Flavor
+      tags:
+      - "Admin/Flavor"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/createFlavorInput'
+            examples:
+              example-1:
+                $ref: '#/components/examples/createFlavorInput-example-1'
+      responses:
+        '201':
+          description: "Created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/createFlavorOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/createFlavorOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/flavors':
+    get:
+      summary: 列出所有的 Flavors
+      security:
+        - bearerAuth: []
+      tags:
+        - "Admin/Flavor"
+      parameters:
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.where'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listFlavorsOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/listFlavorsOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/flavor/{flavor-id}':
+    get:
+      summary: 取得指定的 flavor
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Flavor"
+      parameters:
+        - $ref: '#/components/parameters/path.flavorId'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFlavorOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/getFlavorOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+    put:
+      summary: 更新指定的 flavor
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Flavor"
+      parameters:
+        - $ref: '#/components/parameters/path.flavorId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/updateFlavorInput'
+            examples:
+              example-1:
+                $ref: '#/components/examples/updateFlavorInput-example-1'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/updateFlavorOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/updateFlavorOutput-example-1'
+    delete:
+      summary: 刪除指定的 flavor
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Flavor"
+      parameters:
+        - $ref: '#/components/parameters/path.flavorId'
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+## skeleton
+  '/admin/skeleton':
+    post:
+      summary: 建立 Skeleton
+      tags:
+      - "Admin/Skeleton"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/createSkeletonInput'
+            examples:
+              example-1:
+                $ref: '#/components/examples/createSkeletonInput-example-1'
+      responses:
+        '201':
+          description: "Created"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/createSkeletonOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/createSkeletonOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'      
+  '/admin/skeletons':
+    get:
+      summary: 列出所有的 Skeletons
+      security:
+        - bearerAuth: []
+      tags:
+        - "Admin/Skeleton"
+      parameters:
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+        - $ref: '#/components/parameters/query.where'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listSkeletonsOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/listSkeletonsOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/skeleton/{skeleton-id}':
+    get:
+      summary: 取得指定的 skeleton
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Skeleton"
+      parameters:
+        - $ref: '#/components/parameters/path.skeletonId'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getSkeletonOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/getSkeletonOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+    put:
+      summary: 更新指定的 skeleton
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Skeleton"
+      parameters:
+        - $ref: '#/components/parameters/path.skeletonId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/updateSkeletonInput'
+            examples:
+              example-1:
+                $ref: '#/components/examples/updateSkeletonInput-example-1'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/updateSkeletonOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/updateSkeletonOutput-example-1'
+    delete:
+      summary: 刪除指定的 skeleton
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/Skeleton"
+      parameters:
+        - $ref: '#/components/parameters/path.skeletonId'
+      responses:
+        '204':
+          $ref: '#/components/responses/204'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'   
+## system
+  '/admin/system/versions':
+    get:
+        summary: 取得系統版本
+        security:
+          - bearerAuth: []
+        tags:
+        - "Admin/System"
+        responses:
+          '200':
+            description: "OK"
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/getSystemVersionsOutput'
+                examples:
+                  example-1:
+                    $ref: '#/components/examples/getSystemVersionsOutput-example-1'
+          '403':
+            $ref: '#/components/responses/403'
+          '500':
+            $ref: '#/components/responses/500'
+  '/admin/system/configurations':
+    get:
+        summary: 取得系統配置
+        security:
+          - bearerAuth: []
+        tags:
+        - "Admin/System"
+        responses:
+          '200':
+            description: "OK"
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/getSystemConfigurationsOutput'
+                examples:
+                  example-1:
+                    $ref: '#/components/examples/getSystemConfigurationsOutput-example-1'
+          '403':
+            $ref: '#/components/responses/403'
+          '500':
+            $ref: '#/components/responses/500'  
+  '/admin/system/logs':
+    get:
+      summary: 取得系統 Logs
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/System"
+      responses:
+        '200':
+          description: "OK"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listSystemLogsOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/listSystemLogsOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/system/download':
+    get:
+      summary: 下載系統 Log
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/System"
+      parameters:
+        - $ref: '#/components/parameters/query.fileName'
+        - $ref: '#/components/parameters/query.from'
+      responses:
+        '200':
+          description: "OK"
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/downloadSystemLogOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/downloadSystemLogOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+  '/admin/system/scopes':
+    get:
+      summary: 取得系統的scopes
+      security:
+        - bearerAuth: []
+      tags:
+      - "Admin/System"
+      responses:
+        '200':
+          description: "OK"
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/getSystemScopesOutput'
+              examples:
+                example-1:
+                  $ref: '#/components/examples/getSystemScopesOutput-example-1'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+components:
+  ##
+  #
+  # securitySchemes
+  #
+  ##
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  ##
+  #
+  # Parameter
+  #
+  ##
+  parameters:
+    header.namespace:
+      in: header
+      name: X-Namespace
+      schema:
+        type: string
+      required: true
+      description: "Namespace 用於識別 public, private"
+    path.projectId:
+      in: path
+      name: project-id
+      schema:
+        type: string
+      required: true
+      description: "IAM Project ID"
+    path.resourceId:
+      in: path
+      name: resource-id
+      schema:
+        type: string
+      required: true
+      description: "RDS Resource ID"
+    path.taskId:
+      in: path
+      name: task-id
+      schema:
+        type: string
+      required: true
+      description: "RDS Task ID"
+    path.jobId:
+      in: path
+      name: job-id
+      schema:
+        type: string
+      required: true
+      description: "RDS Job ID"
+    path.flavorId:
+      in: path
+      name: flavor-id
+      schema:
+        type: string
+      required: true
+      description: "RDS Flavor ID"
+    path.skeletonId:
+      in: path
+      name: skeleton-id
+      schema:
+        type: string
+      required: true
+      description: "RDS Skeleton ID"
+    query.limit:
+      in: query
+      name: limit
+      schema:
+        type: integer
+        minimum: -1
+        default: 100
+      required: false
+      description: "-1表示全部顯示"
+    query.offset:
+      in: query
+      name: offset
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+      required: false
+      description: "從第幾筆開始取得"
+    query.where:
+      in: query
+      name: where
+      schema:
+        type: array
+        items:
+          type: string
+      description: "此功能可以帶入欄位及值作為查詢條件，來篩選出滿足條件的清單。"
+    query.logName:
+      in: query
+      name: name
+      schema:
+        type: string
+      description: "Log 檔案名稱"
+    query.fileName:
+      in: query
+      name: filename
+      schema:
+        type: string
+      description: "系統 Log 檔案名稱"
+    query.from:
+      in: query
+      name: from
+      schema:
+        type: string
+      description: "系統 Log 來源"
+
+  ##
+  #
+  # Responses
+  #
+  ##
+  responses:
+    '201':
+      description: Created
+    '200':
+      description: OK
+    '202':
+      description: Accepted
+    '204':
+      description: No Content
+    '400':
+      description: Bad Request
+    '401':
+      description: Unauthorized
+    '403':
+      description: Forbidden
+    '404':
+      description: Not Found
+    '500':
+      description: Internal Server Error
+
+  ##
+  #
+  # Examples
+  #
+  ##
+  examples:
+  ## resource examples
+    createResourceInput-user-example-1:
+      value:
+        name: MyResource
+        description: MyDescription
+        provider: slurm
+        scheme: des
+        type: dataset
+        uri: MyFolder
+        expiredAt: 2024-08-24T17:30:10.062+08:00
+    createResourceInput-admin-example-1:
+      value:
+        name: MyResource
+        description: MyDescription
+        namespace: public
+        provider: slurm
+        scheme: des
+        type: dataset
+        uri: MyFolder
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        userId: ac94ca3c-2376-43df-a5e2-2e2c39595630
+        expiredAt: 2024-08-24T17:30:10.062+08:00
+    createResourceOutput-example-1:
+      value:
+        id: d2bdb5b8-f2fb-4fe4-b678-dc16999034a5
+        name: MyResource
+        description: MyDescription
+        namespace: public
+        transferring: null
+        pullImageProgress: null
+        provider: slurm
+        type: image
+        scheme: crm
+        status: finished
+        uri: crm://14735dfa-5553-46cc-b4bd-405e711b223f/rnaseq-nf:v1.2.1
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        userId: ac94ca3c-2376-43df-a5e2-2e2c39595630
+        expiredAt: 2024-08-24T09:30:10Z
+        createdAt: 2024-08-19T05:35:55Z
+        updatedAt: 2024-08-19T05:35:55Z
+        capacity:
+          bytes: 0
+          count: 0
+          sizeless: 0
+    listResourcesOutput-example-1:
+      value:
+        resources:
+        - id: d2bdb5b8-f2fb-4fe4-b678-dc16999034a5
+          name: MyResource
+          description: MyDescription
+          namespace: public
+          transferring: null
+          pullImageProgress: null
+          provider: slurm
+          type: image
+          scheme: crm
+          status: finished
+          uri: crm://14735dfa-5553-46cc-b4bd-405e711b223f/rnaseq-nf:v1.2.1
+          projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+          userId: ac94ca3c-2376-43df-a5e2-2e2c39595630
+          expiredAt: 2024-08-24T09:30:10Z
+          createdAt: 2024-08-19T05:35:55Z
+          updatedAt: 2024-08-19T05:35:55Z
+          capacity:
+            bytes: 0
+            count: 0
+            sizeless: 0
+        total: 1
+    getResourceOutput-example-1:
+      value:
+        id: d2bdb5b8-f2fb-4fe4-b678-dc16999034a5
+        name: MyResource
+        description: MyDescription
+        namespace: public
+        transferring: null
+        pullImageProgress: null
+        provider: slurm
+        type: image
+        scheme: crm
+        status: finished
+        uri: crm://14735dfa-5553-46cc-b4bd-405e711b223f/rnaseq-nf:v1.2.1
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        userId: ac94ca3c-2376-43df-a5e2-2e2c39595630
+        expiredAt: 2024-08-24T09:30:10Z
+        createdAt: 2024-08-19T05:35:55Z
+        updatedAt: 2024-08-19T05:35:55Z
+        capacity:
+          bytes: 0
+          count: 0
+          sizeless: 0
+    updateResourceInput-example-1:
+      value:
+        description: MyDescription
+        expiredAt: 2024-08-24T09:30:10Z
+    updateResourceOutput-example-1:
+      value:
+        id: d2bdb5b8-f2fb-4fe4-b678-dc16999034a5
+        name: MyResource
+        description: MyDescription
+        namespace: public
+        transferring: null
+        pullImageProgress: null
+        provider: slurm
+        type: image
+        scheme: crm
+        status: finished
+        uri: crm://14735dfa-5553-46cc-b4bd-405e711b223f/rnaseq-nf:v1.2.1
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        userId: ac94ca3c-2376-43df-a5e2-2e2c39595630
+        expiredAt: 2024-08-24T09:30:10Z
+        createdAt: 2024-08-19T05:35:55Z
+        updatedAt: 2024-08-19T05:35:55Z
+        capacity:
+          bytes: 0
+          count: 0
+          sizeless: 0
+  ## task examples
+    createTaskInput-user-example-singularity:
+      value:
+        name: MyName
+        command: sh /work/pegasus/@user/echo.sh
+        description: MyDescription
+        environments: 
+        - MyKey=MyValue
+        flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+        outputMountPaths:
+        - /output
+        provider: slurm
+        skeletonType: singularity
+        webhook: MyWebhook
+        mountPaths: 
+        - resourceId: d2bdb5b8-f2fb-4fe4-b678-dc16999034a5
+          path: /work/pegasus/@user/
+    createTaskInput-user-example-nextflow:
+      value:
+        name: MyName
+        command: dss-public://nextflow
+        description: MyDescription
+        environments: 
+        - MyKey=MyValue
+        flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+        outputMountPaths:
+        - /output
+        provider: slurm
+        skeletonType: nextflow
+        webhook: MyWebhook
+        mountPaths: 
+        - resourceId: d2bdb5b8-f2fb-4fe4-b678-dc16999034a5
+          path: /work/pegasus/@user/
+    createTaskInput-admin-example-singularity:
+      value:
+        name: MyName
+        command: sh /work/pegasus/@user/echo.sh
+        description: MyDescription
+        environments: 
+        - MyKey=MyValue
+        flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+        namespace: public
+        outputMountPaths:
+        - /output
+        provider: slurm
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        skeletonType: singularity
+        userId: ac94ca3c-2376-43df-a5e2-2e2c39595630
+        webhook: MyWebhook
+        mountPaths: 
+        - resourceId: d2bdb5b8-f2fb-4fe4-b678-dc16999034a5
+          path: /work/pegasus/@user/
+    createTaskInput-admin-example-nextflow:
+      value:
+        name: MyName
+        command: dss-public://nextflow
+        description: MyDescription
+        environments: 
+        - MyKey=MyValue
+        flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+        namespace: public
+        outputMountPaths:
+        - /output
+        provider: slurm
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        skeletonType: nextflow
+        userId: ac94ca3c-2376-43df-a5e2-2e2c39595630
+        webhook: MyWebhook
+        mountPaths: 
+        - resourceId: d2bdb5b8-f2fb-4fe4-b678-dc16999034a5
+          path: /work/pegasus/@user/
+    createTaskOutput-example-1:
+      value:
+        id: 1a7090b8-8444-43b8-95f6-044d036ff716
+        name: MyTask
+        command: MyCommand
+        description: MyDescription
+        environments:
+        - MyEKey=MyEVALUE
+        - SLURM_GET_USER_ENV=1
+        flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+        namespace: public
+        outputMountPaths:
+        - /output
+        provider: slurm
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        skeletonId: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+        user: 
+          id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+          account: admin@ci.asus.com
+          displayName: "系統管理員"
+        webhook: MyWebhook
+        createdAt: 2024-08-19T07:20:32Z
+        updatedAt: 2024-08-19T07:20:32Z
+        status: ready
+        count: 0
+    listTasksOutput-status-ready:
+      value:
+        tasks:
+        - id: 1a7090b8-8444-43b8-95f6-044d036ff716
+          name: MyTask
+          command: MyCommand
+          description: MyDescription
+          environments:
+          - MyEKey=MyEVALUE
+          - SLURM_GET_USER_ENV=1
+          flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          namespace: public
+          outputMountPaths:
+          - /output
+          provider: slurm
+          projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+          skeletonId: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          user:
+            id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+            account: admin@ci.asus.com
+            displayName: "系統管理員"
+          webhook: MyWebhook
+          createdAt: 2024-08-19T07:20:32Z
+          updatedAt: 2024-08-19T07:20:32Z
+          status: ready
+          count: 0
+        total: 1
+    listTasksOutput-status-running:
+      value:
+        tasks:
+        - id: 1a7090b8-8444-43b8-95f6-044d036ff716
+          name: MyTask
+          command: MyCommand
+          description: MyDescription
+          environments:
+          - MyEKey=MyEVALUE
+          - SLURM_GET_USER_ENV=1
+          flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          namespace: public
+          outputMountPaths:
+          - /output
+          provider: slurm
+          projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+          skeletonId: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          user:
+            id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+            account: admin@ci.asus.com
+            displayName: "系統管理員"
+          webhook: MyWebhook
+          createdAt: 2024-08-19T07:20:32Z
+          updatedAt: 2024-08-19T07:20:32Z
+          status: running
+          count: 9
+        total: 1
+    listTasksOutput-status-completed:
+      value:
+        tasks:
+        - id: 1a7090b8-8444-43b8-95f6-044d036ff716
+          name: MyTask
+          command: MyCommand
+          description: MyDescription
+          environments:
+          - MyEKey=MyEVALUE
+          - SLURM_GET_USER_ENV=1
+          flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          namespace: public
+          outputMountPaths:
+          - /output
+          provider: slurm
+          projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+          skeletonId: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          user:
+            id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+            account: admin@ci.asus.com
+            displayName: "系統管理員"
+          webhook: MyWebhook
+          createdAt: 2024-08-19T07:20:32Z
+          updatedAt: 2024-08-19T07:20:32Z
+          status: completed
+          count: 9
+        total: 1
+    listTasksOutput-status-completed-calculated:
+      value:
+        tasks:
+        - id: 1a7090b8-8444-43b8-95f6-044d036ff716
+          name: MyTask
+          command: MyCommand
+          description: MyDescription
+          environments:
+          - MyEKey=MyEVALUE
+          - SLURM_GET_USER_ENV=1
+          flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          namespace: public
+          outputMountPaths:
+          - /output
+          provider: slurm
+          projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+          skeletonId: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          user:
+            id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+            account: admin@ci.asus.com
+            displayName: "系統管理員"
+          webhook: MyWebhook
+          createdAt: 2024-08-19T07:20:32Z
+          updatedAt: 2024-08-19T07:20:32Z
+          status: completed(calculated)
+          count: 9
+        total: 1
+    listTasksOutput-status-cancelled:
+      value:
+        tasks:
+        - id: 1a7090b8-8444-43b8-95f6-044d036ff716
+          name: MyTask
+          command: MyCommand
+          description: MyDescription
+          environments:
+          - MyEKey=MyEVALUE
+          - SLURM_GET_USER_ENV=1
+          flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          namespace: public
+          outputMountPaths:
+          - /output
+          provider: slurm
+          projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+          skeletonId: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          user:
+            id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+            account: admin@ci.asus.com
+            displayName: "系統管理員"
+          webhook: MyWebhook
+          createdAt: 2024-08-19T07:20:32Z
+          updatedAt: 2024-08-19T07:20:32Z
+          status: cancel
+          count: 9
+        total: 1
+    listTasksOutput-status-cancelled-calculated:
+      value:
+        tasks:
+        - id: 1a7090b8-8444-43b8-95f6-044d036ff716
+          name: MyTask
+          command: MyCommand
+          description: MyDescription
+          environments:
+          - MyEKey=MyEVALUE
+          - SLURM_GET_USER_ENV=1
+          flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          namespace: public
+          outputMountPaths:
+          - /output
+          provider: slurm
+          projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+          skeletonId: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          user:
+            id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+            account: admin@ci.asus.com
+            displayName: "系統管理員"
+          webhook: MyWebhook
+          createdAt: 2024-08-19T07:20:32Z
+          updatedAt: 2024-08-19T07:20:32Z
+          status: cancel(calculated)
+          count: 9
+        total: 1
+    listTasksOutput-status-failed:
+      value:
+        tasks:
+        - id: 1a7090b8-8444-43b8-95f6-044d036ff716
+          name: MyTask
+          command: MyCommand
+          description: MyDescription
+          environments:
+          - MyEKey=MyEVALUE
+          - SLURM_GET_USER_ENV=1
+          flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          namespace: public
+          outputMountPaths:
+          - /output
+          provider: slurm
+          projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+          skeletonId: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          user:
+            id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+            account: admin@ci.asus.com
+            displayName: "系統管理員"
+          webhook: MyWebhook
+          createdAt: 2024-08-19T07:20:32Z
+          updatedAt: 2024-08-19T07:20:32Z
+          status: failed
+          count: 9
+        total: 1
+    getTaskOutput-status-ready:
+      value:
+        id: 1a7090b8-8444-43b8-95f6-044d036ff716
+        name: MyTask
+        command: MyCommand
+        description: MyDescription
+        environments:
+        - MyEKey=MyEVALUE
+        - SLURM_GET_USER_ENV=1
+        flavor: 
+          id: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          name: default
+          metadata:
+            cpus_per_task: 1
+            memory_per_cpu: 1024
+            nodes: 1
+            partition: high
+          provider: ""
+          createdAt: 2024-09-24T07:33:20Z
+          updatedAt: 2024-09-24T07:33:20Z
+        namespace: public
+        outputMountPaths:
+        - /output
+        provider: slurm
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        skeleton:
+          id: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          type: "nextflow"
+        user:
+          id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+          account: admin@ci.asus.com
+          displayName: "系統管理員"
+        webhook: MyWebhook
+        createdAt: 2024-08-19T07:20:32Z
+        updatedAt: 2024-08-19T07:20:32Z
+        resources:
+        - resourceId: c6daf17f-6dd7-439d-a4f7-dbbd0c6068d3
+          name: mydataset
+          type: dataset
+          path: dss-public://14735dfa-5553-46cc-b4bd-405e711b223f/stanley-data:/mnt
+        - resourceId: 3fe427e-4191-48b3-8159-f7e33940e2e7
+          name: myimage
+          type: image
+          path: crm://14735dfa-5553-46cc-b4bd-405e711b223f/rnaseq-nf:v1.2.1
+        status: "ready"
+    getTaskOutput-status-running:
+      value:
+        id: 1a7090b8-8444-43b8-95f6-044d036ff716
+        name: MyTask
+        command: MyCommand
+        description: MyDescription
+        environments:
+        - MyEKey=MyEVALUE
+        - SLURM_GET_USER_ENV=1
+        flavor: 
+          id: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          name: default
+          metadata:
+            cpus_per_task: 1
+            memory_per_cpu: 1024
+            nodes: 1
+            partition: high
+          provider: ""
+          createdAt: 2024-09-24T07:33:20Z
+          updatedAt: 2024-09-24T07:33:20Z
+        namespace: public
+        outputMountPaths:
+        - /output
+        provider: slurm
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        skeleton:
+          id: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          type: "nextflow"
+        user:
+          id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+          account: admin@ci.asus.com
+          displayName: "系統管理員"
+        webhook: MyWebhook
+        createdAt: 2024-08-19T07:20:32Z
+        updatedAt: 2024-08-19T07:20:32Z
+        resources:
+        - resourceId: c6daf17f-6dd7-439d-a4f7-dbbd0c6068d3
+          name: mydataset
+          type: dataset
+          path: dss-public://14735dfa-5553-46cc-b4bd-405e711b223f/stanley-data:/mnt
+        - resourceId: 3fe427e-4191-48b3-8159-f7e33940e2e7
+          name: myimage
+          type: image
+          path: crm://14735dfa-5553-46cc-b4bd-405e711b223f/rnaseq-nf:v1.2.1
+        status: "running"
+    getTaskOutput-status-completed:
+      value:
+        id: 1a7090b8-8444-43b8-95f6-044d036ff716
+        name: MyTask
+        command: MyCommand
+        description: MyDescription
+        environments:
+        - MyEKey=MyEVALUE
+        - SLURM_GET_USER_ENV=1
+        flavor: 
+          id: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          name: default
+          metadata:
+            cpus_per_task: 1
+            memory_per_cpu: 1024
+            nodes: 1
+            partition: high
+          provider: ""
+          createdAt: 2024-09-24T07:33:20Z
+          updatedAt: 2024-09-24T07:33:20Z
+        namespace: public
+        outputMountPaths:
+        - /output
+        provider: slurm
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        skeleton:
+          id: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          type: "nextflow"
+        user:
+          id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+          account: admin@ci.asus.com
+          displayName: "系統管理員"
+        webhook: MyWebhook
+        createdAt: 2024-08-19T07:20:32Z
+        updatedAt: 2024-08-19T07:20:32Z
+        resources:
+        - resourceId: c6daf17f-6dd7-439d-a4f7-dbbd0c6068d3
+          name: mydataset
+          type: dataset
+          path: dss-public://14735dfa-5553-46cc-b4bd-405e711b223f/stanley-data:/mnt
+        - resourceId: 3fe427e-4191-48b3-8159-f7e33940e2e7
+          name: myimage
+          type: image
+          path: crm://14735dfa-5553-46cc-b4bd-405e711b223f/rnaseq-nf:v1.2.1
+        status: "completed"
+    getTaskOutput-status-completed-calculated:
+      value:
+        id: 1a7090b8-8444-43b8-95f6-044d036ff716
+        name: MyTask
+        command: MyCommand
+        description: MyDescription
+        environments:
+        - MyEKey=MyEVALUE
+        - SLURM_GET_USER_ENV=1
+        flavor: 
+          id: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          name: default
+          metadata:
+            cpus_per_task: 1
+            memory_per_cpu: 1024
+            nodes: 1
+            partition: high
+          provider: ""
+          createdAt: 2024-09-24T07:33:20Z
+          updatedAt: 2024-09-24T07:33:20Z
+        namespace: public
+        outputMountPaths:
+        - /output
+        provider: slurm
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        skeleton:
+          id: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          type: "nextflow"
+        user:
+          id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+          account: admin@ci.asus.com
+          displayName: "系統管理員"
+        webhook: MyWebhook
+        createdAt: 2024-08-19T07:20:32Z
+        updatedAt: 2024-08-19T07:20:32Z
+        resources:
+        - resourceId: c6daf17f-6dd7-439d-a4f7-dbbd0c6068d3
+          name: mydataset
+          type: dataset
+          path: dss-public://14735dfa-5553-46cc-b4bd-405e711b223f/stanley-data:/mnt
+        - resourceId: 3fe427e-4191-48b3-8159-f7e33940e2e7
+          name: myimage
+          type: image
+          path: crm://14735dfa-5553-46cc-b4bd-405e711b223f/rnaseq-nf:v1.2.1
+        status: "completed(calculated)"
+    getTaskOutput-status-cancelled:
+      value:
+        id: 1a7090b8-8444-43b8-95f6-044d036ff716
+        name: MyTask
+        command: MyCommand
+        description: MyDescription
+        environments:
+        - MyEKey=MyEVALUE
+        - SLURM_GET_USER_ENV=1
+        flavor: 
+          id: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          name: default
+          metadata:
+            cpus_per_task: 1
+            memory_per_cpu: 1024
+            nodes: 1
+            partition: high
+          provider: ""
+          createdAt: 2024-09-24T07:33:20Z
+          updatedAt: 2024-09-24T07:33:20Z
+        namespace: public
+        outputMountPaths:
+        - /output
+        provider: slurm
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        skeleton:
+          id: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          type: "nextflow"
+        user:
+          id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+          account: admin@ci.asus.com
+          displayName: "系統管理員"
+        webhook: MyWebhook
+        createdAt: 2024-08-19T07:20:32Z
+        updatedAt: 2024-08-19T07:20:32Z
+        resources:
+        - resourceId: c6daf17f-6dd7-439d-a4f7-dbbd0c6068d3
+          name: mydataset
+          type: dataset
+          path: dss-public://14735dfa-5553-46cc-b4bd-405e711b223f/stanley-data:/mnt
+        - resourceId: 3fe427e-4191-48b3-8159-f7e33940e2e7
+          name: myimage
+          type: image
+          path: crm://14735dfa-5553-46cc-b4bd-405e711b223f/rnaseq-nf:v1.2.1
+        status: "cancelled"
+    getTaskOutput-status-cancelled-calculated:
+      value:
+        id: 1a7090b8-8444-43b8-95f6-044d036ff716
+        name: MyTask
+        command: MyCommand
+        description: MyDescription
+        environments:
+        - MyEKey=MyEVALUE
+        - SLURM_GET_USER_ENV=1
+        flavor: 
+          id: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          name: default
+          metadata:
+            cpus_per_task: 1
+            memory_per_cpu: 1024
+            nodes: 1
+            partition: high
+          provider: ""
+          createdAt: 2024-09-24T07:33:20Z
+          updatedAt: 2024-09-24T07:33:20Z
+        namespace: public
+        outputMountPaths:
+        - /output
+        provider: slurm
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        skeleton:
+          id: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          type: "nextflow"
+        user:
+          id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+          account: admin@ci.asus.com
+          displayName: "系統管理員"
+        webhook: MyWebhook
+        createdAt: 2024-08-19T07:20:32Z
+        updatedAt: 2024-08-19T07:20:32Z
+        resources:
+        - resourceId: c6daf17f-6dd7-439d-a4f7-dbbd0c6068d3
+          name: mydataset
+          type: dataset
+          path: dss-public://14735dfa-5553-46cc-b4bd-405e711b223f/stanley-data:/mnt
+        - resourceId: 3fe427e-4191-48b3-8159-f7e33940e2e7
+          name: myimage
+          type: image
+          path: crm://14735dfa-5553-46cc-b4bd-405e711b223f/rnaseq-nf:v1.2.1
+        status: "cancelled(calculated)"
+    getTaskOutput-status-failed:
+      value:
+        id: 1a7090b8-8444-43b8-95f6-044d036ff716
+        name: MyTask
+        command: MyCommand
+        description: MyDescription
+        environments:
+        - MyEKey=MyEVALUE
+        - SLURM_GET_USER_ENV=1
+        flavor: 
+          id: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          name: default
+          metadata:
+            cpus_per_task: 1
+            memory_per_cpu: 1024
+            nodes: 1
+            partition: high
+          provider: ""
+          createdAt: 2024-09-24T07:33:20Z
+          updatedAt: 2024-09-24T07:33:20Z
+        namespace: public
+        outputMountPaths:
+        - /output
+        provider: slurm
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        skeleton:
+          id: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          type: "nextflow"
+        user:
+          id: ac94ca3c-2376-43df-a5e2-2e2c39595630
+          account: admin@ci.asus.com
+          displayName: "系統管理員"
+        webhook: MyWebhook
+        createdAt: 2024-08-19T07:20:32Z
+        updatedAt: 2024-08-19T07:20:32Z
+        resources:
+        - resourceId: c6daf17f-6dd7-439d-a4f7-dbbd0c6068d3
+          name: mydataset
+          type: dataset
+          path: dss-public://14735dfa-5553-46cc-b4bd-405e711b223f/stanley-data:/mnt
+        - resourceId: 3fe427e-4191-48b3-8159-f7e33940e2e7
+          name: myimage
+          type: image
+          path: crm://14735dfa-5553-46cc-b4bd-405e711b223f/rnaseq-nf:v1.2.1
+        status: "failed"
+    updateTaskInput-example-1:
+      value:
+        command: MyCommand
+        description: MyDescription
+        environments:
+        - MyKey=MyValue
+        outputMountPaths:
+        - /output
+        webhook: MyWebhook
+    updateTaskOutput-example-1:
+      value:
+        id: 1a7090b8-8444-43b8-95f6-044d036ff716
+        name: MyTask
+        command: MyCommand
+        description: MyDescription
+        environments:
+        - MyEKey=MyEVALUE
+        - SLURM_GET_USER_ENV=1
+        flavorId: 7e372792-5d86-43fe-be8a-6793a2f9639c
+        namespace: public
+        outputMountPaths:
+        - /output
+        provider: slurm
+        projectId: 14735dfa-5553-46cc-b4bd-405e711b223f
+        skeletonId: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+        userId: ac94ca3c-2376-43df-a5e2-2e2c39595630
+        webhook: MyWebhook
+        createdAt: 2024-08-19T07:20:32Z
+        updatedAt: 2024-08-19T07:20:32Z
+    addResourcesToTaskInput-example-1:
+      value:
+        mountPaths: 
+        - resourceId: d2bdb5b8-f2fb-4fe4-b678-dc16999034a5
+          path: /work/MyBucket/dataset/
+  ## job examples  
+    createJobInput-example-1:
+      value:
+        scheme: des
+        outputUri: MyBucket/MyJob
+    createJobOutput-example-1:
+      value:
+        id: f26bc4af-64c9-47b6-be28-32a26d380907
+        outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+        provider: slurm
+        refTarget: 679
+        status: running
+        taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+        startedAt: 
+        endedAt: 
+        createdAt: 2024-08-20T06:54:45Z
+        updatedAt: 2024-08-20T06:54:45Z
+        transferring: null
+    listJobsOutput-status-running:
+      value:
+        jobs:
+        - id: f26bc4af-64c9-47b6-be28-32a26d380907
+          outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+          provider: slurm
+          refTarget: 679
+          status: running
+          taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+          startedAt: 
+          endedAt: 
+          createdAt: 2024-08-20T06:54:45Z
+          updatedAt: 2024-08-20T06:54:45Z
+          transferring: null
+          is_calculated: false
+          is_terminated: false
+        total: 1
+    listJobsOutput-status-completed:
+      value:
+        jobs:
+        - id: f26bc4af-64c9-47b6-be28-32a26d380907
+          outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+          provider: slurm
+          refTarget: 679
+          status: completed
+          taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+          startedAt: 
+          endedAt: 
+          createdAt: 2024-08-20T06:54:45Z
+          updatedAt: 2024-08-20T06:54:45Z
+          transferring: null
+          is_calculated: false
+          is_terminated: false
+        total: 1
+    listJobsOutput-status-completed-calculated:
+      value:
+        jobs:
+        - id: f26bc4af-64c9-47b6-be28-32a26d380907
+          outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+          provider: slurm
+          refTarget: 679
+          status: completed(calculated)
+          taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+          startedAt: 
+          endedAt: 
+          createdAt: 2024-08-20T06:54:45Z
+          updatedAt: 2024-08-20T06:54:45Z
+          transferring: null
+          is_calculated: true
+          is_terminated: false
+        total: 1
+    listJobsOutput-status-cancelled:
+      value:
+        jobs:
+        - id: f26bc4af-64c9-47b6-be28-32a26d380907
+          outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+          provider: slurm
+          refTarget: 679
+          status: cancelled
+          taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+          startedAt: 
+          endedAt: 
+          createdAt: 2024-08-20T06:54:45Z
+          updatedAt: 2024-08-20T06:54:45Z
+          transferring: null
+          is_calculated: false
+          is_terminated: true
+        total: 1
+    listJobsOutput-status-cancelled-calculated:
+      value:
+        jobs:
+        - id: f26bc4af-64c9-47b6-be28-32a26d380907
+          outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+          provider: slurm
+          refTarget: 679
+          status: cancelled(calculated)
+          taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+          startedAt: 
+          endedAt: 
+          createdAt: 2024-08-20T06:54:45Z
+          updatedAt: 2024-08-20T06:54:45Z
+          transferring: null
+          is_calculated: true
+          is_terminated: true
+        total: 1
+    listJobsOutput-status-failed:
+      value:
+        jobs:
+        - id: f26bc4af-64c9-47b6-be28-32a26d380907
+          outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+          provider: slurm
+          refTarget: 679
+          status: failed
+          taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+          startedAt: 
+          endedAt: 
+          createdAt: 2024-08-20T06:54:45Z
+          updatedAt: 2024-08-20T06:54:45Z
+          transferring: null
+          is_calculated: false
+          is_terminated: false
+        total: 1
+    getJobOutput-status-running:
+      value:
+        id: f26bc4af-64c9-47b6-be28-32a26d380907
+        outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+        provider: slurm
+        refTarget: 679
+        status: running
+        taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+        startedAt: 
+        endedAt: 
+        createdAt: 2024-08-20T06:54:45Z
+        updatedAt: 2024-08-20T06:54:45Z
+        transferring: null
+        is_calculated: false
+        is_terminated: false
+    getJobOutput-status-completed:
+      value:
+        id: f26bc4af-64c9-47b6-be28-32a26d380907
+        outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+        provider: slurm
+        refTarget: 679
+        status: completed
+        taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+        startedAt: 
+        endedAt: 
+        createdAt: 2024-08-20T06:54:45Z
+        updatedAt: 2024-08-20T06:54:45Z
+        transferring: null
+        is_calculated: false
+        is_terminated: false
+    getJobOutput-status-completed-calculated:
+      value:
+        id: f26bc4af-64c9-47b6-be28-32a26d380907
+        outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+        provider: slurm
+        refTarget: 679
+        status: completed
+        taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+        startedAt: 
+        endedAt: 
+        createdAt: 2024-08-20T06:54:45Z
+        updatedAt: 2024-08-20T06:54:45Z
+        transferring: null
+        is_calculated: true
+        is_terminated: false
+    getJobOutput-status-cancelled:
+      value:
+        id: f26bc4af-64c9-47b6-be28-32a26d380907
+        outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+        provider: slurm
+        refTarget: 679
+        status: cancelled
+        taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+        startedAt: 
+        endedAt: 
+        createdAt: 2024-08-20T06:54:45Z
+        updatedAt: 2024-08-20T06:54:45Z
+        transferring: null
+        is_calculated: false
+        is_terminated: true
+    getJobOutput-status-cancelled-calculated:
+      value:
+        id: f26bc4af-64c9-47b6-be28-32a26d380907
+        outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+        provider: slurm
+        refTarget: 679
+        status: cancelled
+        taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+        startedAt: 
+        endedAt: 
+        createdAt: 2024-08-20T06:54:45Z
+        updatedAt: 2024-08-20T06:54:45Z
+        transferring: null
+        is_calculated: true
+        is_terminated: true
+    getJobOutput-status-failed:
+      value:
+        id: f26bc4af-64c9-47b6-be28-32a26d380907
+        outputUri: des://14735dfa-5553-46cc-b4bd-405e711b223f/james/myjob
+        provider: slurm
+        refTarget: 679
+        status: failed
+        taskId: 1a7090b8-8444-43b8-95f6-044d036ff716
+        startedAt: 
+        endedAt: 
+        createdAt: 2024-08-20T06:54:45Z
+        updatedAt: 2024-08-20T06:54:45Z
+        transferring: null
+        is_calculated: false
+        is_terminated: false
+  ## log examples
+    listLogsOutput-example-1:
+      value:
+        logs:
+        - 512.out
+        total: 1
+    getLogOutput-example-1:
+      value: "INFO:    Using cached SIF image\nWARNING: No current working directory set: skipping\nmount\nHi James\n/\nbin\nboot\ndev\nenvironment"
+  ## flavor examples
+    createFlavorInput-example-1:
+      value:
+        name: MyFlavor
+        metadata:
+          nodes: "1"
+          cpus_per_task: 1
+          memory_per_cpu: 1024
+          gpus_per_node: 0
+          partition: "hpc2"
+        provider: slurm
+    createFlavorOutput-example-1:
+      value:
+        id: 914d8599-ef86-452a-a9d4-4302f7d227db
+        name: MyFlavor
+        metadata:
+          nodes: "1"
+          cpus_per_task: 1
+          memory_per_cpu: 1024
+          gpus_per_node: 0
+          partition: "hpc2"
+        provider: slurm
+        createdAt: 2024-08-20T08:43:50Z
+        updatedAt: 2024-08-20T08:43:50Z
+    listFlavorsOutput-example-1:
+      value:
+        flavors:
+        - id: 7e372792-5d86-43fe-be8a-6793a2f9639c
+          name: small
+          metadata: 
+            nodes: "1"
+            cpus_per_task: 1
+            memory_per_cpu: 1024
+            gpus_per_node: 0
+            partition: "hpc2"
+          provider: slurm
+          createdAt: 2024-08-19T05:34:29Z
+          updatedAt: 2024-08-19T05:34:29Z
+        total: 1
+    getFlavorOutput-example-1:
+      value:
+        id: 914d8599-ef86-452a-a9d4-4302f7d227db
+        name: MyFlavor
+        metadata:
+          nodes: "1"
+          cpus_per_task: 1
+          memory_per_cpu: 1024
+          gpus_per_node: 0
+          partition: "hpc2"
+        provider: slurm
+        createdAt: 2024-08-20T08:43:50Z
+        updatedAt: 2024-08-20T08:43:50Z
+    updateFlavorInput-example-1:
+       value:
+        metadata:
+          nodes: "1"
+          cpus_per_task: 1
+          memory_per_cpu: 1024
+          gpus_per_node: 0
+          partition: "hpc2"
+    updateFlavorOutput-example-1:
+      value:
+        id: 914d8599-ef86-452a-a9d4-4302f7d227db
+        name: MyFlavor
+        metadata:
+          nodes: "1"
+          cpus_per_task: 1
+          memory_per_cpu: 1024
+          gpus_per_node: 0
+          partition: "hpc2"
+        provider: slurm
+        createdAt: 2024-08-20T08:43:50Z
+        updatedAt: 2024-08-20T08:43:50Z
+  ## skeleton examples
+    createSkeletonInput-example-1:
+      value:
+        name: MySkeleton
+        description: MyDescription
+        type: singularity
+        source: singularity
+        enable: true
+    createSkeletonOutput-example-1:
+      value:
+        id: 8934893f-d5e6-4743-b513-061c8f413e8d
+        name: MySkeleton
+        description: MyDescription
+        type: singularity
+        source: "{\"job\":{\"name\":\"{{ .JOB_ID }}\",\"nodes\":\"{{ .NODES }}\",\"tasks_per_node\":{{ .TASKS_PER_NODE }},\"cpus_per_task\":{{ .CPUS_PER_TASK }},\"time_limit\":{\"number\":{{ .TIME_LIMIT }},\"set\":true},\"account\":\"{{ .AGENT_USERNAME}}\",\"current_working_directory\":\"{{ .CURRENT_WORKING_DIRECTORY }}\",\"partition\":\"{{ .PARTITION }}\",\"standard_output\":\"{{ .STANDARD_OUTPUT }}\",\"environment\":{{ .ENVIRONMENT}}},\"script\":\"#!/bin/bash\\n{{- if .SLURM_OUTPUT_FOLDER }}mkdir -p {{ .SLURM_OUTPUT_FOLDER }}{{- end }}\\nsrun singularity run {{- if .INPUT_MOUNT_PATHS }} --bind {{ .INPUT_MOUNT_PATHS }}{{- end }} {{- if .OUTPUT_MOUNT_PATHS }} --bind {{ .OUTPUT_MOUNT_PATHS }}{{- end }} --no-home {{.SIF_FILE}} {{.COMMAND}} \"}"
+        enable: true
+        createdAt: 2024-08-20T09:17:45Z
+        updatedAt: 2024-08-20T09:17:45Z
+    listSkeletonsOutput-example-1:
+      value:
+        skeletons:
+        - id: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+          name: default-singularity
+          description: this is default singularity template,
+          type: singularity,
+          source: "{\"job\":{\"name\":\"{{ .JOB_ID }}\",\"nodes\":\"{{ .NODES }}\",\"tasks_per_node\":{{ .TASKS_PER_NODE }},\"cpus_per_task\":{{ .CPUS_PER_TASK }},\"time_limit\":{\"number\":{{ .TIME_LIMIT }},\"set\":true},\"account\":\"{{ .AGENT_USERNAME}}\",\"current_working_directory\":\"{{ .CURRENT_WORKING_DIRECTORY }}\",\"partition\":\"{{ .PARTITION }}\",\"standard_output\":\"{{ .STANDARD_OUTPUT }}\",\"environment\":{{ .ENVIRONMENT}}},\"script\":\"#!/bin/bash\\n{{- if .SLURM_OUTPUT_FOLDER }}mkdir -p {{ .SLURM_OUTPUT_FOLDER }}{{- end }}\\nsrun singularity run {{- if .INPUT_MOUNT_PATHS }} --bind {{ .INPUT_MOUNT_PATHS }}{{- end }} {{- if .OUTPUT_MOUNT_PATHS }} --bind {{ .OUTPUT_MOUNT_PATHS }}{{- end }} --no-home {{.SIF_FILE}} {{.COMMAND}} \"}"
+          enable: true
+          createdAt: 2024-08-19T05:34:29Z
+          updatedAt: 2024-08-19T05:34:29Z
+    getSkeletonOutput-example-1:
+      value:
+        id: 07432e47-bee8-42e5-bff8-e0ff32f68d12
+        name: default-singularity
+        description: this is default singularity template,
+        type: singularity,
+        source: "{\"job\":{\"name\":\"{{ .JOB_ID }}\",\"nodes\":\"{{ .NODES }}\",\"tasks_per_node\":{{ .TASKS_PER_NODE }},\"cpus_per_task\":{{ .CPUS_PER_TASK }},\"time_limit\":{\"number\":{{ .TIME_LIMIT }},\"set\":true},\"account\":\"{{ .AGENT_USERNAME}}\",\"current_working_directory\":\"{{ .CURRENT_WORKING_DIRECTORY }}\",\"partition\":\"{{ .PARTITION }}\",\"standard_output\":\"{{ .STANDARD_OUTPUT }}\",\"environment\":{{ .ENVIRONMENT}}},\"script\":\"#!/bin/bash\\n{{- if .SLURM_OUTPUT_FOLDER }}mkdir -p {{ .SLURM_OUTPUT_FOLDER }}{{- end }}\\nsrun singularity run {{- if .INPUT_MOUNT_PATHS }} --bind {{ .INPUT_MOUNT_PATHS }}{{- end }} {{- if .OUTPUT_MOUNT_PATHS }} --bind {{ .OUTPUT_MOUNT_PATHS }}{{- end }} --no-home {{.SIF_FILE}} {{.COMMAND}} \"}"
+        enable: true
+        createdAt: 2024-08-19T05:34:29Z
+        updatedAt: 2024-08-19T05:34:29Z
+    updateSkeletonInput-example-1:
+      value:
+        description: MyDescription
+        source: MySource
+        enable: true
+    updateSkeletonOutput-example-1:
+      value:
+        id: 8934893f-d5e6-4743-b513-061c8f413e8d
+        name: MySkeleton
+        description: MyDescription
+        type: singularity
+        source: MySource
+        enable: true
+        createdAt: 2024-08-20T09:17:45Z
+        updatedAt: 2024-08-20T09:42:21Z
+  ## system examples:
+    getSystemVersionsOutput-example-1:
+      value:
+        version: 0.0.1
+        golangVersion: go1.18.10
+        modules:
+        - "pegasus-cloud.com/aes/eventpublishpluginclient: v0.1.0-20231129-96f6002a"
+        - "pegasus-cloud.com/aes/pegasusiamclient: v1.7.1"
+        - "pegasus-cloud.com/aes/pegasusmsgqueueclient: v1.4.2-20240502-5d095cda"
+        - "pegasus-cloud.com/aes/remotedispatchserviceclient: v0.0.0"
+        - "pegasus-cloud.com/aes/toolkits: v0.3.3-20231204-c2612782"
+    getSystemConfigurationsOutput-example-1:
+      value:
+        - key: authentication.service
+          value: myiam
+          defaultValue:
+          typeOf: string
+        - key: cache.service
+          value: my_redis_sentinel
+          defaultValue: empty
+          typeOf: string
+    listSystemLogsOutput-example-1:
+      value:
+      - name: rds_migrator.log
+        size: 2480526
+        from: remotedispatchservice.logger.system_log.path
+      - name: rds_scheduler.log
+        size: 9726871
+        from: remotedispatchservice.logger.system_log.path
+    downloadSystemLogOutput-example-1:
+      value: "2024-05-07T09:49:47.401Z	INFO	tracer/core.go:32	Jaeger is starting\n2024-05-07T09:49:47.410Z	INFO	execution/auto_migration.go:12	start auto migration database\n2024-05-07T09:49:47.411Z	INFO	server/server.go:113	GRPC server started at 0.0.0.0:5106 and TLS is disabled"
+    getSystemScopesOutput-example-1:
+      value:
+        allow_namespaces:
+        - "public"
+        - "private"
+        allow_providers:
+        - "slurm"
+        allow_partitions:
+        - "high"
+        - "hpc1"
+##
+#
+# Schema
+##
+  schemas:
+  ## resource schema
+    createResourceInput-user:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        provider:
+          type: string
+          enum:
+          - slurm
+        scheme:
+          type: string
+        type:
+          type: string
+          enum:
+          - dataset
+          - image
+        uri:
+          type: string
+        expiredAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+    createResourceInput-admin:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        namespace:
+          type: string
+        provider:
+          type: string
+          enum:
+          - slurm
+        scheme:
+          type: string
+        type:
+          type: string
+          enum:
+          - dataset
+          - image
+        uri:
+          type: string
+        projectId:
+          type: string
+        userId:
+          type: string
+        expiredAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+    createResourceOutput:
+      type: object
+      properties:
+        resource:
+          $ref: '#/components/schemas/resource'
+    listResourcesOutput:
+      type: object
+      properties:
+        resources:
+          type: array
+          items:
+            $ref: '#/components/schemas/resource'
+        total:
+          type: integer
+    getResourceOutput:
+      $ref: '#/components/schemas/resource'
+    updateResourceInput:
+      type: object
+      properties:
+        description:
+          type: string
+        expiredAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+    updateResourceOutput:
+      $ref: '#/components/schemas/resource'
+  ## task schema  
+    createTaskInput-user:
+      type: object
+      properties:
+        name:
+          type: string
+        command:
+          type: string
+        description:
+          type: string
+        environments:
+          type: array
+          items:
+            $ref: '#/components/schemas/environment'
+        flavorId:
+          type: string
+        outputMountPaths:
+          items:
+            $ref: '#/components/schemas/outputMountPath'
+        provider:
+          type: string
+        skeletonType:
+          type: string
+        webhook:
+          type: string
+        mountPaths:
+          type: array
+          items:
+            $ref: '#/components/schemas/mountPath'
+    createTaskInput-admin:
+      type: object
+      properties:
+        name:
+          type: string
+        command:
+          type: string
+        description:
+          type: string
+        environments:
+          type: array
+          items:
+            $ref: '#/components/schemas/environment'
+        flavorId:
+          type: string
+        namespace:
+          type: string
+        outputMountPaths:
+          items:
+            $ref: '#/components/schemas/outputMountPath'
+        provider:
+          type: string
+        projectId:
+          type: string
+        skeletonType:
+          type: string
+        userId:
+          type: string
+        webhook:
+          type: string
+        mountPaths:
+          type: array
+          items:
+            $ref: '#/components/schemas/mountPath'
+    createTaskOutput:
+      $ref: '#/components/schemas/taskForList'
+    listTasksOutput:
+      type: object
+      properties:
+        tasks:
+          type: array
+          items:
+            $ref: '#/components/schemas/taskForList'
+        total:
+          type: integer
+    getTaskOutput:
+      $ref: '#/components/schemas/task'
+    updateTaskInput:
+      type: object
+      properties:
+        command:
+          type: string
+        description:
+          type: string
+        environments:
+          type: array
+          items:
+            $ref: '#/components/schemas/environment'
+        outputMountPaths:
+          items:
+            $ref: '#/components/schemas/outputMountPath'
+        webhook:
+          type: string
+    updateTaskOutput:
+      $ref: '#/components/schemas/task'
+    addResourcesToTaskInput:
+      type: object
+      properties:
+        mountPaths:
+          type: array
+          items:
+            $ref: '#/components/schemas/mountPath'
+  ## job schema  
+    createJobInput:
+      type: object
+      properties:
+        scheme:
+          type: string
+        outputUri:
+          type: string
+    createJobOutput:
+      $ref: '#/components/schemas/job'
+    listJobsOutput:
+      type: object
+      properties:
+        jobs:
+          type: array
+          items:
+            $ref: '#/components/schemas/job'
+        total:
+          type: integer
+    getJobOutput:
+      $ref: '#/components/schemas/job'
+  ## log schema  
+    listLogsOutput:
+      type: object
+      properties:
+        logs:
+          type: array
+          items:
+            $ref: '#/components/schemas/log'
+        total:
+          type: integer
+    getLogOutput:
+      type: string
+  ## flavor schema
+    createFlavorInput:
+      type: object
+      properties:
+        name:
+          type: string
+        metadata:
+          type: object
+          properties:
+            nodes:
+              type: string
+            cpus_per_task:
+              type: integer
+            memory_per_cpu:
+              type: integer
+            gpus_per_node:
+              type: integer
+            partition:
+              type: string
+        provider:
+          type: string
+      required:   # 如果這些屬性是必需的，則可以添加這部分
+        - name
+        - metadata
+        - provider
+    createFlavorOutput:
+      $ref: '#/components/schemas/flavor'
+    listFlavorsOutput:
+      type: object
+      properties:
+        flavors:
+          type: array
+          items:
+            $ref: '#/components/schemas/flavor'
+        total:
+          type: integer
+    getFlavorOutput:
+      $ref: '#/components/schemas/flavor'
+    updateFlavorInput:
+      type: object
+      properties:
+        metadata:
+          type: object
+          properties:
+            nodes:
+              type: string
+            cpus_per_node:
+              type: integer
+            memory_per_cpu:
+              type: integer
+            gpus_per_node:
+              type: integer
+            partition:
+              type: string
+      required:
+        - metadata
+    updateFlavorOutput:
+      $ref: '#/components/schemas/flavor'
+  ## skeleton schema
+    createSkeletonInput:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+        source:
+          type: string
+        enable:
+          type: boolean
+    createSkeletonOutput:
+      $ref: '#/components/schemas/skeleton'
+    listSkeletonsOutput:
+      type: object
+      properties:
+        skeletons:
+          type: array
+          items:
+            $ref: '#/components/schemas/skeleton'
+        total:
+          type: integer
+    getSkeletonOutput:
+      $ref: '#/components/schemas/skeleton'
+    updateSkeletonInput:
+      type: object
+      properties:
+        description:
+          type: string
+        source:
+          type: string
+        enable:
+          type: boolean
+    updateSkeletonOutput:
+      $ref: '#/components/schemas/skeleton'
+  ## system schema
+    getSystemVersionsOutput:
+      type: object
+      properties:
+        version:
+          type: string
+        golangVersion:
+          type: string
+        modules:
+          type: array
+          items:
+            type: string
+    getSystemConfigurationsOutput:
+      type: object
+      properties:
+        key:
+          type: string
+        value:
+          type: object
+        defaultValue:
+          type: object
+        typeOf:
+          type: string
+    listSystemLogsOutput:
+      type: array
+      items:
+        type: object
+        properties:
+          name:
+            type: string
+          size:
+            type: integer
+          from:
+            type: string
+    downloadSystemLogOutput:
+      type: string
+    getSystemScopesOutput:
+      type: object
+      properties:
+        allow_namespaces:
+          type: array
+          items:
+            type: string
+        allow_providers:
+          type: array
+          items:
+            type: string
+        allow_partitions:
+          type: array
+          items:
+            type: string
+  ## common schema  
+    resource:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        namespace:
+          type: string
+        transferring:
+          type: object
+        pullImageProgress:
+          type: object
+        provider:
+          type: string
+        type:
+          type: string
+        scheme:
+          type: string
+        status:
+          type: string
+          enum:
+          - pending
+          - queuing
+          - migrating
+          - finished
+          - failed
+          - deleting
+        uri:
+          type: string
+        projectId:
+          type: string
+          format: uuid
+        userId:
+          type: string
+          format: uuid
+        expiredAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        createdAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        updatedAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        capacity:
+          type: object
+          properties:
+            bytes:
+              type: integer
+            count:
+              type: integer
+            sizeless:
+              type: integer
+    taskForList:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        command:
+          type: string
+        description:
+          type: string
+        environments:
+          type: array
+          items:
+            $ref: '#/components/schemas/environment'
+        flavorId:
+          type: string
+        namespace:
+          type: string
+        outputMountPaths:
+          items:
+            $ref: '#/components/schemas/outputMountPath'
+        provider:
+          type: string
+        projectId:
+          type: string
+          format: uuid
+        skeletonId:
+          type: string
+          format: uuid
+        user:
+          $ref: '#/components/schemas/user'
+        webhook:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        updatedAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        status:
+          type: string
+        count:
+          type: integer
+    task:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        command:
+          type: string
+        description:
+          type: string
+        environments:
+          type: array
+          items:
+            $ref: '#/components/schemas/environment'
+        flavor:
+          $ref: '#/components/schemas/flavor'
+        namespace:
+          type: string
+        outputMountPaths:
+          items:
+            $ref: '#/components/schemas/outputMountPath'
+        provider:
+          type: string
+        projectId:
+          type: string
+          format: uuid
+        skeleton:
+          $ref: '#/components/schemas/skeleton'
+        user:
+          $ref: '#/components/schemas/user'
+        webhook:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        updatedAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        resources:
+          items:
+            $ref: '#/components/schemas/resource'
+        status:
+          type: string
+    job:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        outputUri:
+          type: string
+        provider:
+          type: string
+        refTarget:
+          type: string
+        status:
+          type: string
+        taskId:
+          type: string
+          format: uuid
+        startedAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        endedAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        createdAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        updatedAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        transferring:
+          type: object
+        is_calculated:
+          type: boolean
+        is_terminated:
+          type: boolean
+    log:
+      type: string
+    flavor:
+      type: object
+      properties:
+        id: 
+          type: string
+          format: uuid
+        name:
+          type: string
+        metadata:
+          type: object
+        createdAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        updatedAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+    skeleton:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+        source:
+          type: string
+        enable:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        updatedAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+    environment:
+      type: string
+    outputMountPath:
+      type: string
+    mountPath:
+      type: object
+      properties:
+        resourceId:
+          type: string
+          format: uuid
+        path:
+          type: string
+    user:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        account:
+          type: string
+        displayName:
+          type: string

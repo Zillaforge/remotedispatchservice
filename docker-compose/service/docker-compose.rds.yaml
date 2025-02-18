@@ -1,0 +1,30 @@
+services:
+  pegasus-cloud-rdsserver:
+    image: ociscloud/golang:1.22.4-${PLATFORM:-ubuntu}-amd64
+    container_name: rds-server
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.115.0
+    working_dir: /home/${SERVICE_FOLDER_NAME}
+    environment:
+      - GOPROXY=${GOPROXY}
+    volumes:
+      - pegasus-cloud-docker-data:/run
+      - ${PWD}/..:/home
+      - pegasus-cloud-eventpublishplugin:/var/lib/ASUS/EventPublishPlugin
+    entrypoint: ["tail", "-f", "/dev/null"]
+    ports:
+      - "8108:8108" # http
+      - "5108:5108" # grpc
+    privileged: true
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+volumes:
+  pegasus-cloud-eventpublishplugin:
+    name: pegasus-cloud-eventpublishplugin
+    external: true
+  pegasus-cloud-docker-data:
+    name: pegasus-cloud-docker-data
+    external: true

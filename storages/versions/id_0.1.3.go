@@ -1,0 +1,34 @@
+package versions
+
+import (
+	"github.com/go-gormigrate/gormigrate/v2"
+	"gorm.io/gorm"
+)
+
+type id_0_1_3_TaskMigration struct {
+	IsDeleted bool `gorm:"not null;type:TINYINT(1);default:0"`
+}
+
+func getID_0_1_3_Migrate() *gormigrate.Migration {
+	return &gormigrate.Migration{
+		ID: "0.1.3",
+		Migrate: func(tx *gorm.DB) error {
+			// 新增 is_deleted 欄位
+			for _, name := range []string{"IsDeleted"} {
+				if err := tx.Table("task").Migrator().AddColumn(&id_0_1_3_TaskMigration{}, name); err != nil {
+					return err
+				}
+			}
+			return nil
+		},
+		Rollback: func(tx *gorm.DB) error {
+			// 移除 is_deleted 欄位
+			for _, name := range []string{"IsDeleted"} {
+				if err := tx.Table("task").Migrator().DropColumn(&id_0_1_3_TaskMigration{}, name); err != nil {
+					return err
+				}
+			}
+			return nil
+		},
+	}
+}
