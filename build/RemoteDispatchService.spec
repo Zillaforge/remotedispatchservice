@@ -1,6 +1,6 @@
 %define RPM_BUILD_ROOT _topdir
 %define Name RemoteDispatchService
-%define Version 1.0.6
+%define Version 1.0.8
 %define Release 1
 %define BuildRoot %{_topdir}/BUILDROOT/%{Name}-%{Version}-%{Release}.x86_64
 %define Group pegasus

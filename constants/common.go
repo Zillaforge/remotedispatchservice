@@ -9,7 +9,7 @@ const (
 	LowerAbbrName  = "rds"
 
 	Kind                 = PascalCaseName
-	Version              = "1.0.6"
+	Version              = "1.0.8"
 	APIPrefix            = "/" + LowerAbbrName + "/api/"
 	APIVersion           = "v1"
 	GlobalConfigPath     = "etc/ASUS"
