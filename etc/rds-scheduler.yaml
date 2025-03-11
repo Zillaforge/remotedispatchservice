@@ -1,0 +1,39 @@
+version: 1.0.8
+kind: RemoteDispatchServiceScheduler
+RemoteDispatchServiceScheduler:
+  instance: RemoteDispatchServiceScheduler
+  core_grpc:
+    hosts: ["pegasus-cloud-rdsserver:5108"]
+    tls:
+      enable: false
+      cert_path: /root/server-csr/RDS.pem
+    connection_per_host: 3
+  tasks:
+    sync_resources:
+      cron_expression: "0 */10 * * * * *"
+    check_resource_expired:
+      cron_expression: "* * * * * * *"
+    sync_capacity:
+      cron_expression: "*/5 * * * * * *"
+    update_job_status:
+      cron_expression: "*/5 * * * * * *"
+    # Job 計價排程
+    job_pricing:
+      cron_expression: "0 * * * * * *"
+      metering_service:
+        exchange: mts
+        routing_key: "job_pricing"
+    # Resource 計費排程
+    resource_pricing:
+      cron_expression: "0 * * * * * *"
+      metering_service:
+        exchange: mts
+        routing_key: "resource_pricing"
+    delete_garbages_in_providers:
+      cron_expression: "0 0 0 1 * * *"
+event_consume:
+  # service 輸入指定的 Service Name 或 empty(不啟動) 
+  service: my_redis_sentinel
+  channels:
+  - FromRDS
+  - FromIAM
