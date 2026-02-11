@@ -1,0 +1,10 @@
+version: 1.0.8
+kind: RemoteDispatchServiceMigrator
+RemoteDispatchServiceMigrator:
+  instance: RemoteDispatchServiceMigrator
+  core_grpc:
+    hosts: ["pegasus-cloud-rdsserver-release:5108"]
+    tls:
+      enable: false
+      cert_path: /root/server-csr/RDS.pem
+    connection_per_host: 3

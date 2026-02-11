@@ -1,12 +1,12 @@
-version: "2"
 services:
   pegasus-cloud-rclone:
     image: rclone/rclone:1.67
     container_name: rclone
     volumes:
-      - ${PWD}/etc/rclone.conf:/root/.config/rclone/rclone.conf
+      - ${PWD}/docker-compose/etc/rclone.conf:/config/rclone/rclone.conf
       - ${PWD}/etc/slurm.key:/rds/slurm/slurm.key
-      - ${PWD}/../cloudstorage/tmp/data:/mnt/exchange
+      - pegauss-cloud-migrate-image:/mnt/images
+      - pegauss-cloud-migrate-data:/mnt/exchange
     entrypoint: ["rclone", "rcd", "--rc-addr", ":5572", "--rc-no-auth", "--rc-serve"]
     networks:
       pegasus-cloud-network:
@@ -15,3 +15,11 @@ networks:
   pegasus-cloud-network:
     external: true
     name: pegasus-cloud-network
+
+volumes:
+  pegauss-cloud-migrate-image:
+    external: true
+    name: pegauss-cloud-migrate-image
+  pegauss-cloud-migrate-data:
+    external: true
+    name: pegauss-cloud-migrate-data

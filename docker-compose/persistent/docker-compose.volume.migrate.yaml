@@ -1,0 +1,19 @@
+services: 
+  pegauss-cloud-migrate-data:
+    container_name: migrate-data
+    image: ociscloud/debugger:1.0.2
+    volumes:
+      - pegauss-cloud-migrate-data:/mnt/data
+      - pegauss-cloud-migrate-image:/mnt/images
+    networks: 
+      pegasus-cloud-network:
+          ipv4_address: 172.40.0.7
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+volumes:
+  pegauss-cloud-migrate-data:
+    name: pegauss-cloud-migrate-data
+  pegauss-cloud-migrate-image:
+    name: pegauss-cloud-migrate-image

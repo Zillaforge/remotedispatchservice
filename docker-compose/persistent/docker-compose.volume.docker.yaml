@@ -1,0 +1,16 @@
+services: 
+  pegasus-cloud-docker-data:
+    container_name: docker-data
+    image: ociscloud/debugger:1.0.2
+    volumes:
+      - pegasus-cloud-docker-data:/run
+    networks: 
+      pegasus-cloud-network:
+          ipv4_address: 172.40.0.4
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+volumes:
+  pegasus-cloud-docker-data:
+    name: pegasus-cloud-docker-data

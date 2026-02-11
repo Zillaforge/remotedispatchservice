@@ -5,7 +5,7 @@ IMAGE_NAME ?= remote-dispatch-service
 WORK_DIR ?= /home/RemoteDispatchService
 GOVERSION ?= 1.22.4
 OS ?= ubuntu
-ARCH ?= amd64
+ARCH ?= $(shell uname -m | sed 's/x86_64/amd64/' | sed 's/aarch64/arm64/')
 PREVERSION ?= 1.0.8
 VERSION ?= $(shell cat VERSION)
 PWD := $(shell pwd)
@@ -98,11 +98,13 @@ push-image:
 
 .PHONY: start
 start:
-	@go run main.go -c etc/remote-dispatch-service.yaml serve
+# 	@go run main.go -c etc/remote-dispatch-service.yaml serve
+	@go run main.go -c docker-compose/etc/rds.yaml serve
 
 .PHONY: start-migrator
 start-migrator:
-	@go run main.go -c etc/remote-dispatch-service.yaml -m etc/rds-migrator.yaml migrator start
+# 	@go run main.go -c etc/remote-dispatch-service.yaml -m etc/rds-migrator.yaml migrator start
+	@go run main.go -c docker-compose/etc/rds.yaml -m docker-compose/etc/rds-migrator.yaml migrator start
 
 .PHONY: start-scheduler
 start-scheduler:
@@ -120,15 +122,15 @@ start-dev-env:
 	
 .PHONY: start-dev-service
 start-dev-service: docker-compose/service/docker-compose.*.yaml
-	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-service" up -d --no-recreate; done
+	@for f in $^; do ARCH=$(ARCH) COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-service" up -d --no-recreate || true ; done
 
 .PHONY: start-dev-system
 start-dev-system: docker-compose/system/docker-compose.*.yaml
-	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker compose -f $${f} -p "pegasus-system" up -d --no-recreate; done
+	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-system" up -d --no-recreate || true ; done
 
 .PHONY: start-dev-persistent
 start-dev-persistent: docker-compose/persistent/docker-compose.*.yaml
-	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker compose -f $${f} -p "pegasus-system" up -d --no-recreate; done
+	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-system" up -d --no-recreate --no-start || true ; done
 
 .PHONY: stop-dev-env # Stop and Remove current service only
 stop-dev-env:

@@ -1,0 +1,100 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the README at:
+// https://github.com/microsoft/vscode-dev-containers/tree/v0.205.2/containers/alpine
+{
+	"name": "golang",
+	"build": {
+		"dockerfile": "Dockerfile",
+		"args": {
+			// go version and arch
+			"GO_VER": "1.22.4",
+			"GO_ARCH": "alpine",
+			// install kubectl version
+			"INSTALL_KUBECTL": "false",
+			"KUBECTL_VER": "1.29.1",
+			// install kubebuilder version
+			"INSTALL_KUBEBUILDER": "false",
+			"KUBEBUILDER_VER": "3.10.0"
+		}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"golang.Go",
+				"GitHub.copilot",
+				"isudox.vscode-jetbrains-keybindings",
+				"Arjun.swagger-viewer",
+				"humao.rest-client",
+			],
+			"settings": {
+				"terminal.integrated.defaultProfile.linux": "zsh",
+				"terminal.integrated.profiles.linux": {
+					"zsh": {
+						"path": "/bin/zsh"
+					}
+				},
+				"launch": {
+					"configurations": [
+						{
+							"name": "Launch RDS Service",
+							"type": "go",
+							"request": "launch",
+							"mode": "auto",
+							"program": "${workspaceFolder}",
+							"args": [
+								"--config",
+								"docker-compose/etc/rds.yaml",
+								"serve"
+							]
+						},
+						{
+							"name": "Launch Migrator Service",
+							"type": "go",
+							"request": "launch",
+							"mode": "auto",
+							"program": "${workspaceFolder}",
+							"args": [
+								"-m",
+								"docker-compose/etc/rds-migrator.yaml",
+								"--config",
+								"docker-compose/etc/rds.yaml",
+								"migrator",
+								"start"
+							]
+						},
+					]
+				}
+			}
+		},
+	},
+	"containerEnv": {
+		"GOPROXY": "https://proxy.golang.org,http://goproxy:8078",
+		"GOSUMDB": "off"
+	},
+	"runArgs": [
+		"--network=proxy-network",
+		// "--network=pegasus-cloud-network"
+	],
+	"mounts": [
+		{
+			"source": "vscocde-golang-devcontainer",
+			"target": "/go",
+			"type": "volume"
+		},
+		// {
+		// 	"source": "pegasus-cloud-eventpublishplugin",
+		// 	"target": "/var/lib/ASUS/EventPublishPlugin",
+		// 	"type": "volume"
+		// },
+		// {
+		// 	"source": "pegasus-cloud-docker-data",
+		// 	"target": "/run",
+		// 	"type": "volume"
+		// },
+		// {
+		// 	"source": "pegauss-cloud-migrate-image",
+		// 	"target": "/mnt/images",
+		// 	"type": "volume"
+		// },
+	],
+	"initializeCommand": "docker volume create  vscocde-golang-devcontainer"
+}

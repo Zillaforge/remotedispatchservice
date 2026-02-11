@@ -1,0 +1,66 @@
+services:
+  pegasus-cloud-rds-migrator:
+    profiles:
+      - ${RDS_MIGRATOR_DISABLE:-}
+    image: golang:1.22.4-alpine
+    container_name: rds-migrator
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.115.2
+    working_dir: /home/${RDS_FOLDER_NAME}
+    environment:
+      - GOPROXY=${GOPROXY}
+    volumes:
+      - pegasus-cloud-docker-data:/run
+      - pegauss-cloud-migrate-image:/mnt/images
+      - ${PWD}/..:/home
+      - ${PWD}/docker-compose/etc/rds.yaml:/mnt/rds.yaml
+      - ${PWD}/docker-compose/etc/rds-migrator.yaml:/mnt/rds-migrator.yaml
+    entrypoint:
+      - "sh"
+      - "-c"
+      - |-
+        apk add make libc6-compat && \
+        rm -rf tmp/* && \
+        make RELEASE_MODE=prod go-build && \
+        cp tmp/* /RemoteDispatchService && \
+        /RemoteDispatchService -c /mnt/rds.yaml -m /mnt/rds-migrator.yaml migrator start
+
+  pegasus-cloud-rds-migrator-release:
+    profiles:
+      - ${RDS_MIGRATOR_RELEASE_DISABLE:-}
+    image: ociscloud/remote-dispatch-service:1.0.8
+    container_name: rds-migrator-release
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.115.3
+    working_dir: /home/${RDS_FOLDER_NAME}
+    environment:
+      - GOPROXY=${GOPROXY}
+    volumes:
+      - pegasus-cloud-docker-data:/run
+      - pegauss-cloud-migrate-image:/mnt/images
+      - ${PWD}/..:/home
+      - ${PWD}/docker-compose/etc/rds.yaml:/mnt/rds.yaml
+      - ${PWD}/docker-compose/etc/rds-migrator.yaml:/mnt/rds-migrator.yaml
+    command: ["/RemoteDispatchService","-m", "/mnt/rds-migrator.yaml","-c","/mnt/rds.yaml","migrator","start"]
+    restart: on-failure
+
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+
+volumes:
+  pegasus-cloud-eventpublishplugin:
+    name: pegasus-cloud-eventpublishplugin
+    external: true
+  pegauss-cloud-migrate-image:
+    external: true
+    name: pegauss-cloud-migrate-image
+  pegauss-cloud-migrate-data:
+    external: true
+    name: pegauss-cloud-migrate-data
+  pegasus-cloud-docker-data:
+    external: true
+    name: pegasus-cloud-docker-data

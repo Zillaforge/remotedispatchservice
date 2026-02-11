@@ -1,30 +1,68 @@
 services:
   pegasus-cloud-rdsserver:
-    image: ociscloud/golang:1.22.4-${PLATFORM:-ubuntu}-amd64
+    profiles:
+      - ${RDS_DISABLE:-}
+    image: golang:1.22.4-alpine
     container_name: rds-server
     networks:
       pegasus-cloud-network:
         ipv4_address: 172.40.115.0
-    working_dir: /home/${SERVICE_FOLDER_NAME}
+    working_dir: /home/${RDS_FOLDER_NAME}
     environment:
       - GOPROXY=${GOPROXY}
     volumes:
-      - pegasus-cloud-docker-data:/run
+      - pegasus-cloud-rds-sock:/run
       - ${PWD}/..:/home
       - pegasus-cloud-eventpublishplugin:/var/lib/ASUS/EventPublishPlugin
-    entrypoint: ["tail", "-f", "/dev/null"]
+      - ${PWD}/docker-compose/etc/rds.yaml:/mnt/rds.yaml
+      - ${PWD}/etc/slurm.key:/rds/slurm/slurm.key
+    entrypoint:
+      - "sh"
+      - "-c"
+      - |-
+        apk add make libc6-compat && \
+        rm -rf tmp/* && \
+        make RELEASE_MODE=prod go-build && \
+        cp tmp/* /RemoteDispatchService && \
+        /RemoteDispatchService serve -c /mnt/rds.yaml
     ports:
       - "8108:8108" # http
       - "5108:5108" # grpc
-    privileged: true
+
+  pegasus-cloud-rdsserver-release:
+    profiles:
+      - ${RDS_RELEASE_DISABLE:-}
+    image: ociscloud/remote-dispatch-service:1.0.8
+    container_name: rds-server-release
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.115.1
+    working_dir: /home/${RDS_FOLDER_NAME}
+    environment:
+      - GOPROXY=${GOPROXY}
+    volumes:
+      - pegasus-cloud-rds-sock:/run
+      - ${PWD}/..:/home
+      - pegasus-cloud-eventpublishplugin:/var/lib/ASUS/EventPublishPlugin
+      - ${PWD}/docker-compose/etc/rds.yaml:/mnt/rds.yaml
+      - ${PWD}/etc/slurm.key:/rds/slurm/slurm.key
+    command: ["/RemoteDispatchService","serve","-c","/mnt/rds.yaml"]
+    ports:
+      - "8108:8108" # http
+      - "5108:5108" # grpc
+    restart: on-failure
+
 networks:
   pegasus-cloud-network:
     external: true
     name: pegasus-cloud-network
+
 volumes:
   pegasus-cloud-eventpublishplugin:
     name: pegasus-cloud-eventpublishplugin
     external: true
-  pegasus-cloud-docker-data:
-    name: pegasus-cloud-docker-data
-    external: true
+  pegasus-cloud-rds-sock:
+    name: pegasus-cloud-rds-sock    
+  # pegasus-cloud-docker-data:
+  #   name: pegasus-cloud-docker-data
+  #   external: true

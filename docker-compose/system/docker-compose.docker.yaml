@@ -8,11 +8,12 @@ services:
       pegasus-cloud-network:
         ipv4_address: 172.40.204.0
     privileged: true
-    command: --insecure-registry 10.78.19.208:80
+    command: --insecure-registry 172.40.205.0:80
 networks:
   pegasus-cloud-network:
     external: true
     name: pegasus-cloud-network
 volumes:
   pegasus-cloud-docker-data:
+    external: true
     name: pegasus-cloud-docker-data
