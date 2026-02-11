@@ -8,8 +8,8 @@ import (
 	"RemoteDispatchService/utility/querydecoder"
 
 	"google.golang.org/protobuf/types/known/emptypb"
-	cCnt "pegasus-cloud.com/aes/remotedispatchserviceclient/constants"
-	tkError "pegasus-cloud.com/aes/toolkits/errors"
+	cCnt "github.com/Zillaforge/remotedispatchserviceclient/constants"
+	tkError "github.com/Zillaforge/toolkits/errors"
 )
 
 // A generic empty message that you can re-use to avoid defining duplicated

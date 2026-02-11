@@ -1,7 +1,7 @@
 package common
 
 import (
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
 )
 
 type Skeleton struct {

@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"gopkg.in/natefinch/lumberjack.v2"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 var _jobCreationLogger *lumberjack.Logger

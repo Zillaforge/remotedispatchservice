@@ -10,11 +10,11 @@ import (
 
 	"go.uber.org/zap"
 	"google.golang.org/protobuf/types/known/emptypb"
-	cCnt "pegasus-cloud.com/aes/remotedispatchserviceclient/constants"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
-	tkErr "pegasus-cloud.com/aes/toolkits/errors"
-	"pegasus-cloud.com/aes/toolkits/tracer"
-	tkUtils "pegasus-cloud.com/aes/toolkits/utilities"
+	cCnt "github.com/Zillaforge/remotedispatchserviceclient/constants"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
+	tkErr "github.com/Zillaforge/toolkits/errors"
+	"github.com/Zillaforge/toolkits/tracer"
+	tkUtils "github.com/Zillaforge/toolkits/utilities"
 )
 
 /*

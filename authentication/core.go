@@ -6,9 +6,9 @@ import (
 	cnt "RemoteDispatchService/constants"
 	"RemoteDispatchService/services"
 
-	tkErr "pegasus-cloud.com/aes/toolkits/errors"
-	"pegasus-cloud.com/aes/toolkits/memkvdb"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	tkErr "github.com/Zillaforge/toolkits/errors"
+	"github.com/Zillaforge/toolkits/memkvdb"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 var _provider authCom.Provider

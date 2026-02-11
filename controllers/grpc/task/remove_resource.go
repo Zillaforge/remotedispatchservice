@@ -7,10 +7,10 @@ import (
 
 	"go.uber.org/zap"
 	"google.golang.org/protobuf/types/known/emptypb"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/rds"
-	"pegasus-cloud.com/aes/toolkits/tracer"
-	tkUtils "pegasus-cloud.com/aes/toolkits/utilities"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/rds"
+	"github.com/Zillaforge/toolkits/tracer"
+	tkUtils "github.com/Zillaforge/toolkits/utilities"
 )
 
 /*

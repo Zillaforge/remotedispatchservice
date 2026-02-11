@@ -10,14 +10,14 @@ import (
 	"time"
 
 	"go.uber.org/zap"
-	cCnt "pegasus-cloud.com/aes/remotedispatchserviceclient/constants"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/rds"
-	tkErr "pegasus-cloud.com/aes/toolkits/errors"
-	"pegasus-cloud.com/aes/toolkits/littlebell"
-	"pegasus-cloud.com/aes/toolkits/mviper"
-	"pegasus-cloud.com/aes/toolkits/tracer"
-	tkUtils "pegasus-cloud.com/aes/toolkits/utilities"
+	cCnt "github.com/Zillaforge/remotedispatchserviceclient/constants"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/rds"
+	tkErr "github.com/Zillaforge/toolkits/errors"
+	"github.com/Zillaforge/toolkits/littlebell"
+	"github.com/Zillaforge/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/tracer"
+	tkUtils "github.com/Zillaforge/toolkits/utilities"
 )
 
 func UpdateJobStatus() (err error) {

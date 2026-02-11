@@ -4,7 +4,7 @@ import (
 	"RemoteDispatchService/storages/tables"
 	"time"
 
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
 )
 
 // Method is implement all methods as pb.UnsafeJobResourceCRUDControllerServer

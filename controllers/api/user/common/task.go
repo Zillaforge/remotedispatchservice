@@ -7,8 +7,8 @@ import (
 	"context"
 	"fmt"
 
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/rds"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/rds"
 )
 
 type Task struct {

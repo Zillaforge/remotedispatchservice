@@ -2830,11 +2830,11 @@ components:
         version: 0.0.1
         golangVersion: go1.18.10
         modules:
-        - "pegasus-cloud.com/aes/eventpublishpluginclient: v0.1.0-20231129-96f6002a"
-        - "pegasus-cloud.com/aes/pegasusiamclient: v1.7.1"
-        - "pegasus-cloud.com/aes/pegasusmsgqueueclient: v1.4.2-20240502-5d095cda"
-        - "pegasus-cloud.com/aes/remotedispatchserviceclient: v0.0.0"
-        - "pegasus-cloud.com/aes/toolkits: v0.3.3-20231204-c2612782"
+        - "github.com/Zillaforge/eventpublishpluginclient: v0.1.0-20231129-96f6002a"
+        - "github.com/Zillaforge/pegasusiamclient: v1.7.1"
+        - "github.com/Zillaforge/pegasusmsgqueueclient: v1.4.2-20240502-5d095cda"
+        - "github.com/Zillaforge/remotedispatchserviceclient: v0.0.0"
+        - "github.com/Zillaforge/toolkits: v0.3.3-20231204-c2612782"
     getSystemConfigurationsOutput-example-1:
       value:
         - key: authentication.service

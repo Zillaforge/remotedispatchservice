@@ -1,6 +1,6 @@
 package common
 
-import cliCom "pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/common"
+import cliCom "github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/common"
 
 type ConsumeInput struct {
 	ID          string

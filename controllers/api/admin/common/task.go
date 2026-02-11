@@ -3,7 +3,7 @@ package common
 import (
 	"context"
 
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
 )
 
 type Task struct {

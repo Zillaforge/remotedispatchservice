@@ -3,7 +3,7 @@ package msgqueue
 import (
 	"strings"
 
-	cliCom "pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/common"
+	cliCom "github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/common"
 )
 
 type Engine struct {

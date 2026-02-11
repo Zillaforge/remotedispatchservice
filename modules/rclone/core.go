@@ -4,7 +4,7 @@ import (
 	cnt "RemoteDispatchService/constants"
 	"math/rand"
 
-	tkErr "pegasus-cloud.com/aes/toolkits/errors"
+	tkErr "github.com/Zillaforge/toolkits/errors"
 )
 
 const _syncURL = "http://%s/sync/sync"

@@ -9,9 +9,9 @@ import (
 	"fmt"
 
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/rds"
-	tkErr "pegasus-cloud.com/aes/toolkits/errors"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/rds"
+	tkErr "github.com/Zillaforge/toolkits/errors"
 )
 
 type UpdateMigrateStatsInput struct {

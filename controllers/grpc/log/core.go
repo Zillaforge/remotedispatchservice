@@ -1,7 +1,7 @@
 package job
 
 import (
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
 )
 
 type Method struct {

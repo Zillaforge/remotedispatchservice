@@ -1,6 +1,6 @@
 package logger
 
-import "pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
+import "github.com/Zillaforge/remotedispatchserviceclient/pb"
 
 type (
 	JobCreationFormatterParams struct {

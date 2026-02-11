@@ -12,7 +12,7 @@ import (
 	ctlTaskResourceMountRelation "RemoteDispatchService/controllers/grpc/taskresourcemountrelation"
 
 	"google.golang.org/grpc"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
 )
 
 func grpcRouters(srv *grpc.Server) {

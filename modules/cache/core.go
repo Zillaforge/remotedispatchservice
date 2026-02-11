@@ -6,8 +6,8 @@ import (
 	"RemoteDispatchService/modules/cache/redis"
 	"RemoteDispatchService/services"
 
-	tkErr "pegasus-cloud.com/aes/toolkits/errors"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	tkErr "github.com/Zillaforge/toolkits/errors"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 var _provider proCom.ProgressInterface

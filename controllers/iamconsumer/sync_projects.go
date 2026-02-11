@@ -11,10 +11,10 @@ import (
 	"fmt"
 
 	"go.uber.org/zap"
-	iamPB "pegasus-cloud.com/aes/pegasusiamclient/pb"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/rds"
-	"pegasus-cloud.com/aes/toolkits/tracer"
+	iamPB "github.com/Zillaforge/pegasusiamclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/rds"
+	"github.com/Zillaforge/toolkits/tracer"
 )
 
 func UnmarshalSyncProjects(input *ecCom.Data) (output *iamPB.ListProjectOutput) {

@@ -4,7 +4,7 @@ import (
 	cnt "RemoteDispatchService/constants"
 	"fmt"
 
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
 )
 
 type TaskResourceDetail struct {

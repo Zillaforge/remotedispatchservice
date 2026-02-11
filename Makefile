@@ -1,4 +1,4 @@
-OWNER ?= ociscloud
+OWNER ?= Zillaforge
 PROJECT ?= RemoteDispatchService
 ABBR ?= rds
 IMAGE_NAME ?= remote-dispatch-service
@@ -9,7 +9,7 @@ ARCH ?= $(shell uname -m | sed 's/x86_64/amd64/' | sed 's/aarch64/arm64/')
 PREVERSION ?= 1.0.8
 VERSION ?= $(shell cat VERSION)
 PWD := $(shell pwd)
-GO_PROXY ?= "https://proxy.golang.org,http://proxy.pegasus-cloud.com:8078"
+# GO_PROXY ?= "https://proxy.golang.org,http://proxy.pegasus-cloud.com:8078"
 
 # Release Mode could be dev or prod,
 # dev: default, will add commit id to version
@@ -66,7 +66,7 @@ release:
 	@mkdir -p tmp
 	@rm -rf tmp/$(OS)
 	@docker rm -f build-env
-	@docker run --name build-env --rm -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v ${PWD}/..:/home -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make OS=$(OS) build
+	@docker run --name build-env --rm -v ${PWD}:$(WORK_DIR) -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make OS=$(OS) build
 	@mkdir tmp/$(OS)
 	@mv tmp/$(PROJECT)* tmp/$(OS)
 
@@ -75,10 +75,10 @@ release-image:
 	@make set-version
 	@mkdir -p build/scratch_image/tmp
 	@docker rm -f build-env
-	@docker run --name build-env --rm -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v ${PWD}/..:/home -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make build-container
+	@docker run --name build-env --rm -v ${PWD}:$(WORK_DIR) -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make build-container
 	@docker rmi -f $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION)
 	@docker build -t $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION) build/scratch_image/
-	@docker run --name build-env --rm --network=host -v $(PWD)/..:/home -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) rm -rf build/scratch_image/tmp/*
+	@docker run --name build-env --rm --network=host -v $(PWD):$(WORK_DIR) -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) rm -rf build/scratch_image/tmp/*
 
 .PHONY: release-image-file
 release-image-file: release-image
@@ -162,7 +162,7 @@ clean-dev-persistent: docker-compose/persistent/docker-compose.*.yaml
 release-alpine-image:
 	@make set-version
 	@rm -rf build/alpine_image/tmp
-	@docker run --name build-env -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v $(PWD):$(WORK_DIR) -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS) make build-alpine-image
+	@docker run --name build-env -v $(PWD):$(WORK_DIR) -w $(WORK_DIR) $(OWNER)/golang:$(GOVERSION)-$(OS) make build-alpine-image
 	@docker rm -f build-env
 	@docker rmi -f $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION)
 	@docker build -t $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION) build/alpine_image/

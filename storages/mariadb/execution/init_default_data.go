@@ -6,7 +6,7 @@ import (
 	"RemoteDispatchService/storages/mariadb/operation"
 	"RemoteDispatchService/storages/tables"
 
-	"pegasus-cloud.com/aes/toolkits/tracer"
+	"github.com/Zillaforge/toolkits/tracer"
 )
 
 // InitDefaultData ...

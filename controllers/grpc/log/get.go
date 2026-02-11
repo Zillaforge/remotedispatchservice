@@ -8,10 +8,10 @@ import (
 	"path/filepath"
 
 	"go.uber.org/zap"
-	cCnt "pegasus-cloud.com/aes/remotedispatchserviceclient/constants"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
-	tkErr "pegasus-cloud.com/aes/toolkits/errors"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	cCnt "github.com/Zillaforge/remotedispatchserviceclient/constants"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
+	tkErr "github.com/Zillaforge/toolkits/errors"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 /*

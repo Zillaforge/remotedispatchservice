@@ -4,12 +4,12 @@ import (
 	cnt "RemoteDispatchService/constants"
 	"encoding/json"
 
-	mq "pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue"
+	mq "github.com/Zillaforge/pegasusmsgqueueclient/msgqueue"
 
-	"pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/common"
-	"pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/rabbitmq"
-	"pegasus-cloud.com/aes/pegasusmsgqueueclient/msgqueue/rabbitmq/core"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/common"
+	"github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/rabbitmq"
+	"github.com/Zillaforge/pegasusmsgqueueclient/msgqueue/rabbitmq/core"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 type RMQCore struct {

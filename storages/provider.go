@@ -7,7 +7,7 @@ import (
 	"RemoteDispatchService/storages/mariadb"
 	mariadbCom "RemoteDispatchService/storages/mariadb/common"
 
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 const (

@@ -3,7 +3,7 @@ package common
 import (
 	"encoding/json"
 
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
 )
 
 type Flavor struct {

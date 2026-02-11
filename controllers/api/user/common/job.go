@@ -6,7 +6,7 @@ import (
 	"context"
 	"encoding/json"
 
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
 )
 
 type Job struct {

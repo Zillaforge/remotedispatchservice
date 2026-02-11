@@ -8,9 +8,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/pb"
-	"pegasus-cloud.com/aes/remotedispatchserviceclient/rds"
-	pbac "pegasus-cloud.com/aes/toolkits/pbac/gin"
+	"github.com/Zillaforge/remotedispatchserviceclient/pb"
+	"github.com/Zillaforge/remotedispatchserviceclient/rds"
+	pbac "github.com/Zillaforge/toolkits/pbac/gin"
 )
 
 func AccessLoggerMiddleware(c *gin.Context) {
